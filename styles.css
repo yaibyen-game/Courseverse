@@ -1,0 +1,352 @@
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'cormorantgaramond-light';
+    line-height: 1.6;
+    color: #333;
+    background-color: #AB9F8F;
+}
+
+/* Header & Navigation */
+header {
+    background-color: #140F0E;
+    color: white;
+    padding: 1rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header nav {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: calc(1.5rem + 5px);
+    font-weight: 700;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+nav a:hover {
+    opacity: 0.8;
+}
+
+/* Mobile Menu Toggle */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: calc(1.5rem + 5px);
+    cursor: pointer;
+}
+
+/* Main Container */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    min-height: calc(100vh - 200px);
+}
+
+section {
+    margin-bottom: 3rem;
+}
+
+/* Hero Section */
+.hero {
+    background-color: #140F0E;
+    color: white;
+    padding: 4rem 1rem;
+    text-align: center;
+    border-radius: 8px;
+    margin-bottom: 3rem;
+}
+
+.hero h2 {
+    font-size: calc(2.5rem + 5px);
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: calc(1.1rem + 5px);
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    background-color: white;
+    color: #140F0E;
+    text-decoration: none;
+    border: none;
+    border-radius: 5px;
+    font-size: calc(1rem + 5px);
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Card Grid */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.card {
+    background: white;
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card h3 {
+    color: #140F0E;
+    margin-bottom: 1rem;
+    font-size: calc(1.3rem + 5px);
+}
+
+.card p {
+    color: #666;
+    line-height: 1.8;
+}
+
+.card-link {
+    color: inherit;
+    text-decoration: none;
+    display: block;
+}
+
+.lesson-list {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.lesson-card {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px dashed #d3d3d3;
+    border-radius: 12px;
+    min-height: 140px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #777;
+    font-size: 1rem;
+}
+
+/* Footer */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 2rem 1rem;
+    margin-top: 3rem;
+}
+
+footer p {
+    margin-bottom: 0.5rem;
+}
+
+/* Responsive Design - Tablet */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: calc(1.2rem + 5px);
+    }
+    
+    nav ul {
+        gap: 1rem;
+        font-size: calc(0.9rem + 5px);
+    }
+    
+    .hero h2 {
+        font-size: calc(2rem + 5px);
+    }
+    
+    .hero p {
+        font-size: calc(1rem + 5px);
+    }
+    
+    main {
+        padding: 1.5rem 1rem;
+    }
+}
+
+/* Responsive Design - Mobile */
+@media (max-width: 480px) {
+    header {
+        padding: 1rem 0.5rem;
+    }
+    
+    header nav {
+        padding: 0 0.5rem;
+    }
+    
+    header h1 {
+        font-size: calc(1rem + 5px);
+    }
+    
+    .menu-toggle {
+        display: block;
+    }
+    
+    nav ul {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background-color: #140F0E;
+        padding: 1rem;
+    }
+    
+    nav ul.active {
+        display: flex;
+    }
+    
+    nav a {
+        display: block;
+        padding: 0.75rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .hero {
+        padding: 2rem 1rem;
+    }
+    
+    .hero h2 {
+        font-size: calc(1.5rem + 5px);
+    }
+    
+    .hero p {
+        font-size: calc(0.95rem + 5px);
+    }
+    
+    .card-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    main {
+        padding: 1rem 0.5rem;
+        min-height: calc(100vh - 150px);
+    }
+    
+    .btn {
+        padding: 0.6rem 1.5rem;
+        font-size: calc(0.95rem + 5px);
+    }
+}
+
+/* Cookie Banner Styles */
+#cookie-banner {
+    display: none;
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(560px, calc(100% - 48px));
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 16px 20px;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    z-index: 9999;
+    transition: opacity 0.4s, transform 0.4s;
+}
+
+#cookie-banner > div:first-child {
+    flex: 1;
+    min-width: 200px;
+}
+
+#cookie-banner p:first-child {
+    margin: 0 0 4px;
+    font-size: 19px;
+    font-weight: 600;
+    color: #111;
+}
+
+#cookie-banner p:last-child {
+    margin: 0;
+    font-size: 18px;
+    color: #555;
+    line-height: 1.5;
+}
+
+#cookie-banner a {
+    color: #111;
+}
+
+#cookie-banner > div:last-child {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+#cookie-banner button {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+#cookie-banner button:first-child {
+    background: transparent;
+    color: #555;
+    border: 1px solid #ccc;
+}
+
+#cookie-banner button:last-child {
+    background: #111;
+    color: #fff;
+    border: none;
+    font-weight: 500;
+}

@@ -5,273 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Courseverse - Your online learning platform">
     <title>Courseverse</title>
-    
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'cormorantgaramond-light';
-            line-height: 1.6;
-            color: #333;
-            background-color: #AB9F8F;
-        }
-        
-        /* Header & Navigation */
-        header {
-            background-color: #140F0E;
-            color: white;
-            padding: 1rem;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        
-        header nav {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        header h1 {
-            font-size: 1.5rem;
-            font-weight: 700;
-        }
-        
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 2rem;
-        }
-        
-        nav a {
-            color: white;
-            text-decoration: none;
-            transition: opacity 0.3s ease;
-        }
-        
-        nav a:hover {
-            opacity: 0.8;
-        }
-        
-        /* Mobile Menu Toggle */
-        .menu-toggle {
-            display: none;
-            background: none;
-            border: none;
-            color: white;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-        
-        /* Main Container */
-        main {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem 1rem;
-            min-height: calc(100vh - 200px);
-        }
-        
-        section {
-            margin-bottom: 3rem;
-        }
-        
-        /* Hero Section */
-        .hero {
-            background-color: #140F0E;
-            color: white;
-            padding: 4rem 1rem;
-            text-align: center;
-            border-radius: 8px;
-            margin-bottom: 3rem;
-        }
-        
-        .hero h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-        
-        .hero p {
-            font-size: 1.1rem;
-            margin-bottom: 2rem;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        
-        /* Buttons */
-        .btn {
-            display: inline-block;
-            padding: 0.75rem 2rem;
-            background-color: white;
-            color: #140F0E;
-            text-decoration: none;
-            border: none;
-            border-radius: 5px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-        
-        /* Card Grid */
-        .card-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-        
-        .card {
-            background: white;
-            border-radius: 8px;
-            padding: 2rem;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
-        }
-        
-        .card h3 {
-            color: #140F0E;
-            margin-bottom: 1rem;
-            font-size: 1.3rem;
-        }
-        
-        .card p {
-            color: #666;
-            line-height: 1.8;
-        }
-        
-        /* Footer */
-        footer {
-            background-color: #333;
-            color: white;
-            text-align: center;
-            padding: 2rem 1rem;
-            margin-top: 3rem;
-        }
-        
-        footer p {
-            margin-bottom: 0.5rem;
-        }
-        
-        /* Responsive Design - Tablet */
-        @media (max-width: 768px) {
-            header h1 {
-                font-size: 1.2rem;
-            }
-            
-            nav ul {
-                gap: 1rem;
-                font-size: 0.9rem;
-            }
-            
-            .hero h2 {
-                font-size: 2rem;
-            }
-            
-            .hero p {
-                font-size: 1rem;
-            }
-            
-            main {
-                padding: 1.5rem 1rem;
-            }
-        }
-        
-        /* Responsive Design - Mobile */
-        @media (max-width: 480px) {
-            header {
-                padding: 1rem 0.5rem;
-            }
-            
-            header nav {
-                padding: 0 0.5rem;
-            }
-            
-            header h1 {
-                font-size: 1rem;
-            }
-            
-            .menu-toggle {
-                display: block;
-            }
-            
-            nav ul {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                flex-direction: column;
-                gap: 0;
-                background-color: #140F0E;
-                padding: 1rem;
-            }
-            
-            nav ul.active {
-                display: flex;
-            }
-            
-            nav a {
-                display: block;
-                padding: 0.75rem;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            }
-            
-            .hero {
-                padding: 2rem 1rem;
-            }
-            
-            .hero h2 {
-                font-size: 1.5rem;
-            }
-            
-            .hero p {
-                font-size: 0.95rem;
-            }
-            
-            .card-grid {
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
-            }
-            
-            main {
-                padding: 1rem 0.5rem;
-                min-height: calc(100vh - 150px);
-            }
-            
-            .btn {
-                padding: 0.6rem 1.5rem;
-                font-size: 0.95rem;
-            }
-        }
-    </style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <!-- Header/Navigation -->
     <header>
-        <nav>
+        <nav aria-label="Primary navigation">
             <h1>Courseverse</h1>
-            <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+            <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">☰</button>
             <ul id="nav-menu">
                 <li><a href="#home">Home</a></li>
-                <li><a href="#courses">Courses</a></li>
+                <li><a href="courses.html">Courses</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
@@ -284,25 +28,31 @@
         <section id="home" class="hero">
             <h2>Welcome to Courseverse</h2>
             <p>Your gateway to quality online education and skill development</p>
-            <button class="btn">Get Started</button>
+            <a class="btn" href="courses.html">Get Started</a>
         </section>
 
         <!-- Featured Courses Section -->
         <section id="courses">
             <h2>Featured Courses</h2>
             <div class="card-grid">
-                <div class="card">
-                    <h3>Web Development</h3>
-                    <p>Learn HTML, CSS, JavaScript, and modern frameworks to build responsive websites.</p>
-                </div>
-                <div class="card">
-                    <h3>Data Science</h3>
-                    <p>Master data analysis, visualization, and machine learning with Python and R.</p>
-                </div>
-                <div class="card">
-                    <h3>Mobile Development</h3>
-                    <p>Build native and cross-platform mobile applications for iOS and Android.</p>
-                </div>
+                <a class="card-link" href="perspective.html">
+                    <div class="card">
+                        <h3>Perspective</h3>
+                        <p>Open the Perspective lessons page to build depth and spatial drawing skills.</p>
+                    </div>
+                </a>
+                <a class="card-link" href="lines.html">
+                    <div class="card">
+                        <h3>Lines</h3>
+                        <p>Open the Lines lessons page to practice control, direction, and form.</p>
+                    </div>
+                </a>
+                <a class="card-link" href="basic-strokes.html">
+                    <div class="card">
+                        <h3>Basic Strokes</h3>
+                        <p>Open the Basic Strokes lessons page to learn essential stroke structure.</p>
+                    </div>
+                </a>
             </div>
         </section>
 
@@ -319,69 +69,20 @@
         <p>Contact: info@courseverse.com</p>
     </footer>
 
-    <!-- Mobile Menu Script -->
-    <script>
-        const menuToggle = document.querySelector('.menu-toggle');
-        const navMenu = document.getElementById('nav-menu');
-
-        menuToggle.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
-        });
-
-        // Close menu when a link is clicked
-        navMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                navMenu.classList.remove('active');
-            });
-        });
-    </script>
     <script src="cookieBanner.js"></script>
-    <script>
-        // Run when page loads
-        console.log("Inline script running");
-        if (!getCookie("visited")) {
-            setCookie("visited", "true", 7);
-            console.log("First visit! Cookie created.");
-        } else {
-            console.log("Welcome back!");
-        }
-    </script>
+    <script src="script.js"></script>
 <!-- Cookie consent banner -->
-<div id="cookie-banner" style="
-  display: none;
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(560px, calc(100% - 48px));
-  background: #ffffff;
-  border: 1px solid #e0e0e0;
-  border-radius: 12px;
-  padding: 16px 20px;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  z-index: 9999;
-  transition: opacity 0.4s, transform 0.4s;
-">
-  <div style="flex:1; min-width:200px;">
-    <p style="margin:0 0 4px; font-size:14px; font-weight:600; color:#111;">We use cookies</p>
-    <p style="margin:0; font-size:13px; color:#555; line-height:1.5;">
+<div id="cookie-banner">
+  <div>
+    <p>We use cookies</p>
+    <p>
       This site uses cookies to remember your preferences. 
-      See our <a href="/privacy-policy" style="color:#111;">Privacy Policy</a>.
+      See our <a href="/privacy-policy">Privacy Policy</a>.
     </p>
   </div>
-  <div style="display:flex; gap:8px; flex-shrink:0;">
-    <button onclick="declineCookies()" style="
-      padding:8px 16px; border-radius:8px; font-size:13px;
-      background:transparent; color:#555;
-      border:1px solid #ccc; cursor:pointer;
-    ">Decline</button>
-    <button onclick="acceptCookies()" style="
-      padding:8px 16px; border-radius:8px; font-size:13px;
-      background:#111; color:#fff;
-      border:none; cursor:pointer; font-weight:500;
-    ">Accept all</button>
+  <div>
+    <button type="button" onclick="declineCookies()">Decline</button>
+    <button type="button" onclick="acceptCookies()">Accept all</button>
   </div>
 </div>
 </body>
