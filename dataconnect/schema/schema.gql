@@ -1,0 +1,33 @@
+type User @table {
+  username: String!
+  email: String!
+  passwordHash: String!
+  createdAt: Timestamp!
+  displayName: String
+  profilePictureUrl: String
+}
+
+type Course @table {
+  title: String!
+  description: String!
+  createdAt: Timestamp!
+  imageUrl: String
+  difficultyLevel: String
+}
+
+type Enrollment @table(key: ["user", "course"]) {
+  user: User!
+  course: Course!
+  enrollmentDate: Timestamp!
+  status: String!
+}
+
+type Lesson @table {
+  course: Course!
+  title: String!
+  content: String!
+  orderIndex: Int!
+  createdAt: Timestamp!
+  videoUrl: String
+  durationMinutes: Int
+}

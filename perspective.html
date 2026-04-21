@@ -7,28 +7,6 @@
     <title>Perspective | Courseverse</title>
     <script src="https://cdn.jsdelivr.net/npm/crypto-js@4.1.0/crypto-js.min.js"></script>
     <link rel="stylesheet" href="styles.css">
-    <script>
-        // Protect page - check auth immediately
-        (function() {
-            function getCookie(name) {
-                for (let c of document.cookie.split(";")) {
-                    const [k, v] = c.trim().split("=");
-                    if (k === name) return v;
-                }
-                return null;
-            }
-            
-            const session = sessionStorage.getItem('courseverse_session');
-            const rememberMe = localStorage.getItem('courseverse_remember');
-            const authCookie = getCookie('courseverse_auth_token');
-            const isGuest = sessionStorage.getItem('courseverse_guest');
-            
-            if ((!session && !(rememberMe && authCookie)) || isGuest) {
-                // Not authenticated or guest, redirect to home
-                window.location.href = 'courseverseHTML.html';
-            }
-        })();
-    </script>
 </head>
 <body>
     <!-- Login/Register Modal -->
@@ -106,15 +84,70 @@
             <p>Lessons and structure are ready here; content can be added later.</p>
         </section>
 
-        <section class="lessons">
-            <h2>Lessons</h2>
-            <div class="lesson-list">
-                <div class="lesson-card">Lesson 1</div>
-                <div class="lesson-card">Lesson 2</div>
-                <div class="lesson-card">Lesson 3</div>
+        <section class="course-viewer" style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+            <div id="step-content">
+                <!-- Content injected by JS -->
+                <h2 id="lesson-title">Loading Lesson...</h2>
+                <div id="lesson-body" style="margin: 2rem 0; min-height: 200px;">
+                    Select "Start" to begin.
+                </div>
+            </div>
+
+            <div class="course-controls" style="display: flex; justify-content: space-between; align-items: center; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #eee;">
+                <span id="step-indicator" style="font-weight: 600; color: #666;">Step 1 of 3</span>
+                <button id="next-step-btn" class="btn" style="background-color: #140F0E; color: white;">Next Page</button>
             </div>
         </section>
     </main>
+
+    <script>
+        // Course Data (This is what you will provide for me to fill in)
+        const courseData = {
+            id: 'perspective',
+            steps: [
+                { title: "Introduction to Depth", content: "Perspective is the art of drawing 2D objects so they look 3D. In this first step, we look at the horizon line." },
+                { title: "The Vanishing Point", content: "All parallel lines in a perspective drawing seem to meet at a single point called the vanishing point." },
+                { title: "One-Point Practice", content: "Try drawing a simple cube using one vanishing point on the center of your horizon line." }
+            ]
+        };
+
+        let currentStepIndex = 0;
+
+        function renderStep() {
+            const step = courseData.steps[currentStepIndex];
+            const totalSteps = courseData.steps.length;
+
+            // Update UI
+            document.getElementById('lesson-title').textContent = step.title;
+            document.getElementById('lesson-body').innerHTML = `<p>${step.content}</p>`;
+            document.getElementById('step-indicator').textContent = `Step ${currentStepIndex + 1} of ${totalSteps}`;
+            
+            const nextBtn = document.getElementById('next-step-btn');
+            if (currentStepIndex === totalSteps - 1) {
+                nextBtn.textContent = "Finish Course";
+            } else {
+                nextBtn.textContent = "Next Page";
+            }
+
+            // Record Progress in Database
+            recordStepProgress(courseData.id, currentStepIndex + 1, totalSteps);
+        }
+
+        document.getElementById('next-step-btn').addEventListener('click', () => {
+            if (currentStepIndex < courseData.steps.length - 1) {
+                currentStepIndex++;
+                renderStep();
+            } else {
+                alert("Course Completed! Returning to Dashboard.");
+                window.location.href = 'dashboard.html';
+            }
+        });
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderStep();
+        });
+    </script>
 
     <footer id="contact">
         <p>&copy; 2026 Courseverse. All rights reserved.</p>
@@ -122,6 +155,6 @@
     </footer>
 
     <script src="cookieBanner.js"></script>
-    <script src="script.js"></script>
+    <script type="module" src="script.js"></script>
 </body>
 </html>

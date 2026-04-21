@@ -1,0 +1,15 @@
+query ListCourses @auth(level: PUBLIC) {
+  courses {
+    id
+    title
+    description
+  }
+}
+
+query GetCourse($id: UUID!) @auth(level: PUBLIC) {
+  course(id: $id) {
+    id
+    title
+    description
+  }
+}

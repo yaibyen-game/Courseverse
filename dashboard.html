@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Courseverse</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <style>
+        .dashboard-container {
+            max-width: 1000px;
+            margin: 100px auto;
+            padding: 20px;
+        }
+        .welcome-banner {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .progress-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .course-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            transition: transform 0.2s;
+        }
+        .course-card:hover {
+            transform: translateY(-5px);
+        }
+        .progress-bar-bg {
+            background: #e5e7eb;
+            height: 10px;
+            border-radius: 5px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            background: #6366f1;
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease-in-out;
+        }
+        .status-badge {
+            font-size: 0.8rem;
+            padding: 4px 8px;
+            border-radius: 99px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .status-not-started { background: #f3f4f6; color: #6b7280; }
+        .status-in-progress { background: #dbeafe; color: #2563eb; }
+        .status-completed { background: #dcfce7; color: #16a34a; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Courseverse</div>
+            <ul id="nav-menu">
+                <li><a href="courseverseHTML.html">Home</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li id="user-menu" style="display:none;">
+                    <span id="user-greeting"></span>
+                    <button id="logout-btn" class="logout-link">Logout</button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+        <div class="welcome-banner">
+            <h1 id="dash-welcome">Welcome back!</h1>
+            <p>Track your artistry journey and continue where you left off.</p>
+        </div>
+
+        <div class="progress-grid" id="progress-container">
+            <!-- Course cards will be injected here by script.js -->
+        </div>
+    </main>
+
+    <script src="cookieBanner.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const session = getCurrentSession();
+            if (!session) return; // script.js handles redirect
+
+            document.getElementById('dash-welcome').textContent = `Welcome back, ${session.fullName.split(' ')[0]}!`;
+            
+            const courses = [
+                { id: 'perspective', name: 'Mastering Perspective', link: 'perspective.html' },
+                { id: 'lines', name: 'Line Work Fundamentals', link: 'lines.html' },
+                { id: 'strokes', name: 'Basic Strokes', link: 'basic-strokes.html' }
+            ];
+
+            const container = document.getElementById('progress-container');
+            const user = getAllUsers()[session.email];
+            const progress = user.progress || {};
+
+            courses.forEach(course => {
+                const status = progress[course.id] || 0; // 0 to 100
+                let statusText = 'Not Started';
+                let badgeClass = 'status-not-started';
+                
+                if (status === 100) {
+                    statusText = 'Completed';
+                    badgeClass = 'status-completed';
+                } else if (status > 0) {
+                    statusText = 'In Progress';
+                    badgeClass = 'status-in-progress';
+                }
+
+                container.innerHTML += `
+                    <div class="course-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <h3>${course.name}</h3>
+                            <span class="status-badge ${badgeClass}">${statusText}</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" style="width: ${status}%"></div>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <small>${status}% Complete</small>
+                            <a href="${course.link}" class="btn-sm">${status > 0 ? 'Continue' : 'Start'}</a>
+                        </div>
+                    </div>
+                `;
+            });
+        });
+    </script>
+</body>
+</html>

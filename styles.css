@@ -351,31 +351,46 @@ footer p {
     font-weight: 500;
 }
 
-/* ─────── Auth Modal Styles ─────── */
-.auth-modal {
+.landing-page {
     position: fixed;
     top: 0;
     left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.6);
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    z-index: 1000;
+    background-color: #AB9F8F;
+}
+
+.landing-left {
+    flex: 1;
+    background-color: #F5F5F5;
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 10000;
-}
-
-.auth-modal.hidden {
-    display: none;
-}
-
-.auth-modal-content {
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-    width: min(480px, 90vw);
     padding: 2rem;
-    animation: slideUp 0.3s ease-out;
+}
+
+.landing-right {
+    flex: 1.2;
+    background-color: #140F0E;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem;
+}
+
+.landing-right .logo-large {
+    font-size: 5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.landing-right h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: #AB9F8F;
 }
 
 @keyframes slideUp {
@@ -386,6 +401,19 @@ footer p {
     to {
         transform: translateY(0);
         opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .landing-page {
+        flex-direction: column-reverse;
+    }
+    .landing-right {
+        padding: 2rem;
+        flex: 0.5;
+    }
+    .landing-right .logo-large {
+        font-size: 3rem;
     }
 }
 

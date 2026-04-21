@@ -1,15 +1,22 @@
 // ═══════════════════════════════════════════════════════════════════
-//                      AUTHENTICATION SYSTEM 2026
+//                      FIREBASE AUTH & FIRESTORE 2026
 // ═══════════════════════════════════════════════════════════════════
+
+import { auth, db } from "./firebase.js";
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { doc, setDoc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+// State tracking
+let currentUser = null;
 
 // ─────── Storage & Configuration ─────────────────────────────────
 const AUTH_CONFIG = {
+    guestKey: 'courseverse_guest',
     storageKey: 'courseverse_users',
     sessionKey: 'courseverse_session',
     rememberMeKey: 'courseverse_remember',
     cookieName: 'courseverse_auth_token',
-    cookieExpire: 30, // days
-    guestKey: 'courseverse_guest'
+    cookieExpire: 30
 };
 
 // ─────── Utility Functions ──────────────────────────────────────
@@ -140,70 +147,65 @@ function enterAsGuest() {
     updateUIAfterAuth();
 }
 
-function isGuest() {
-    return sessionStorage.getItem(AUTH_CONFIG.guestKey) === 'true';
-}
-
 // Logout
-function logout() {
-    sessionStorage.removeItem(AUTH_CONFIG.sessionKey);
+async function logout() {
+    await signOut(auth);
     sessionStorage.removeItem(AUTH_CONFIG.guestKey);
-    localStorage.removeItem(AUTH_CONFIG.rememberMeKey);
-    setCookie(AUTH_CONFIG.cookieName, '', -1); // Delete cookie
-    // Redirect to home if on a protected page
-    if (window.location.pathname.includes('courseverseHTML.html')) {
-        updateUIAfterAuth();
-    } else {
-        window.location.href = 'courseverseHTML.html';
-    }
+    window.location.href = 'index.html';
 }
 
 // ─────── Login Authentication ──────────────────────────────────
 
 // Login user
-function loginUser(email, password) {
-    const users = getAllUsers();
-    const user = users[email];
-    
-    if (!user) {
-        return { success: false, message: 'User not found. Please register first.' };
+async function loginUser(email, password) {
+    try {
+        await signInWithEmailAndPassword(auth, email, password);
+        return { success: true, message: 'Login successful!' };
+    } catch (error) {
+        return { success: false, message: 'Invalid email or password.' };
     }
-    
-    if (!verifyPassword(password, user.passwordHash)) {
-        return { success: false, message: 'Invalid password. Please try again.' };
-    }
-    
-    return { success: true, message: 'Login successful!' };
 }
 
 // ─────── UI Handlers ──────────────────────────────────────────
 
 // Update UI after authentication
-function updateUIAfterAuth() {
-    const greetScreen = document.getElementById('greet-screen');
+async function updateUIAfterAuth() {
     const authModal = document.getElementById('auth-modal');
     const userMenu = document.getElementById('user-menu');
     const userGreeting = document.getElementById('user-greeting');
-    const session = getCurrentSession();
-    const guestMode = isGuest();
+    const guestMode = sessionStorage.getItem(AUTH_CONFIG.guestKey) === 'true';
+    const pageFile = window.location.pathname.split('/').pop();
+    const isWelcomePage = pageFile === 'index.html' || pageFile === 'welcome.html' || pageFile === '';
     
-    if (session || guestMode) {
-        // User has entered the site (Auth or Guest)
-        if (greetScreen) greetScreen.classList.add('hidden');
-        if (authModal) authModal.classList.add('hidden');
+    if (currentUser || guestMode) {
+        // If user is logged in but on landing page, redirect to the dashboard/home
+        if (isWelcomePage) {
+            window.location.href = 'courseverseHTML.html';
+            return;
+        }
 
-        if (session && userMenu) {
+        // Update Modal visibility
+        if (authModal) authModal.classList.add('hidden');
+        
+        // Update Nav Menu
+        if (currentUser && userMenu) {
             userMenu.style.display = 'flex';
-            const firstName = session.fullName.split(' ')[0];
-            userGreeting.textContent = `Welcome, ${firstName}!`;
+            // Fetch display name from Firestore
+            const userDoc = await getDoc(doc(db, "users", currentUser.uid));
+            if (userDoc.exists()) {
+                const firstName = userDoc.data().fullName.split(' ')[0];
+                userGreeting.textContent = `Welcome, ${firstName}!`;
+            }
             allowCourseAccess();
         } else {
             if (userMenu) userMenu.style.display = 'none';
             blockCourseAccess();
         }
     } else {
-        // Show greet screen if totally new
-        if (greetScreen) greetScreen.classList.remove('hidden');
+        // Not logged in: Redirect to welcome if trying to access main site
+        if (!isWelcomePage) {
+            window.location.href = 'index.html';
+        }
         if (userMenu) userMenu.style.display = 'none';
     }
 }
@@ -223,13 +225,12 @@ function blockCourseAccess() {
     
     // Prevent direct access to course pages
     const pageFile = window.location.pathname.split('/').pop();
-    const coursePages = ['perspective.html', 'lines.html', 'basic-strokes.html'];
+    const coursePages = ['perspective.html', 'lines.html', 'basic-strokes.html', 'dashboard.html', 'courses.html'];
     
-    if (coursePages.includes(pageFile)) {
-        const session = getCurrentSession();
-        if (!session || isGuest()) {
-            if (isGuest()) alert('Course pages are not available to guests. Please register!');
-            window.location.href = 'courseverseHTML.html';
+    if (coursePages.includes(pageFile) && pageFile !== "") {
+        const guestMode = sessionStorage.getItem(AUTH_CONFIG.guestKey) === 'true';
+        if (!currentUser && !guestMode) {
+            window.location.href = 'index.html';
         }
     }
 }
@@ -242,6 +243,22 @@ function allowCourseAccess() {
         const newLink = link.cloneNode(true);
         link.parentNode.replaceChild(newLink, link);
     });
+}
+
+// Update progress for a specific course
+async function updateCourseProgress(courseId, percentage) {
+    if (!currentUser) return;
+    const userRef = doc(db, "users", currentUser.uid);
+    await updateDoc(userRef, {
+        [`progress.${courseId}`]: percentage
+    });
+}
+
+// Calculate progress based on steps (e.g., Step 2 of 4 = 50%)
+function recordStepProgress(courseId, currentStep, totalSteps) {
+    const percentage = Math.floor((currentStep / totalSteps) * 100);
+    updateCourseProgress(courseId, percentage);
+    return percentage;
 }
 
 // Show auth modal with specific tab
@@ -267,10 +284,15 @@ function setActiveAuthTab(tabName) {
 
 // ─────── Event Listeners ────────────────────────────────────
 
+// Listen for Firebase Auth State Changes
+onAuthStateChanged(auth, (user) => {
+    currentUser = user;
+    updateUIAfterAuth();
+});
+
 document.addEventListener('DOMContentLoaded', () => {
     // Initialize auth UI
-    updateUIAfterAuth();
-    
+
     // Auth tab switching
     document.querySelectorAll('.auth-tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -287,17 +309,14 @@ document.addEventListener('DOMContentLoaded', () => {
     // Login form handler
     const loginForm = document.getElementById('login-form');
     if (loginForm) {
-        loginForm.addEventListener('submit', (e) => {
+        loginForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const email = document.getElementById('login-email').value.trim();
             const password = document.getElementById('login-password').value;
-            const rememberMe = document.getElementById('remember-me').checked;
-            
-            const loginResult = loginUser(email, password);
+            const loginResult = await loginUser(email, password);
             const messageEl = document.getElementById('login-message');
             
             if (loginResult.success) {
-                createSession(email, rememberMe);
                 messageEl.textContent = loginResult.message;
                 messageEl.className = 'auth-message success';
                 
@@ -318,7 +337,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Register form handler
     const registerForm = document.getElementById('register-form');
     if (registerForm) {
-        registerForm.addEventListener('submit', (e) => {
+        registerForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const fullName = document.getElementById('register-name').value.trim();
             const email = document.getElementById('register-email').value.trim();
@@ -333,7 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
             
-            const registerResult = registerUser(fullName, email, password);
+            const registerResult = await registerUser(fullName, email, password);
             const messageEl = document.getElementById('register-message');
             
             if (registerResult.success) {
@@ -382,6 +401,13 @@ if (menuToggle && navMenu) {
         });
     });
 }
+
+// Expose functions to window for HTML event handlers
+window.showAuthModal = showAuthModal;
+window.setActiveAuthTab = setActiveAuthTab;
+window.enterAsGuest = enterAsGuest;
+window.logout = logout;
+window.recordStepProgress = recordStepProgress;
 
 // Run when page loads
 console.log("Inline script running");

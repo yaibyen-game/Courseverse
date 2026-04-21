@@ -1,0 +1,3 @@
+mutation RegisterForCourse($userId: String!, $courseId: UUID!) @auth(level: USER) {
+  userCourse_insert(data: { userId: $userId, courseId: $courseId })
+}
