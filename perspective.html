@@ -21,9 +21,10 @@
             const session = sessionStorage.getItem('courseverse_session');
             const rememberMe = localStorage.getItem('courseverse_remember');
             const authCookie = getCookie('courseverse_auth_token');
+            const isGuest = sessionStorage.getItem('courseverse_guest');
             
-            if (!session && !(rememberMe && authCookie)) {
-                // Not authenticated, redirect to home
+            if ((!session && !(rememberMe && authCookie)) || isGuest) {
+                // Not authenticated or guest, redirect to home
                 window.location.href = 'courseverseHTML.html';
             }
         })();

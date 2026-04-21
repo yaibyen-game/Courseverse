@@ -8,7 +8,8 @@ const AUTH_CONFIG = {
     sessionKey: 'courseverse_session',
     rememberMeKey: 'courseverse_remember',
     cookieName: 'courseverse_auth_token',
-    cookieExpire: 30 // days
+    cookieExpire: 30, // days
+    guestKey: 'courseverse_guest'
 };
 
 // ─────── Utility Functions ──────────────────────────────────────
@@ -133,12 +134,28 @@ function getCurrentSession() {
     return null;
 }
 
+// Guest Access
+function enterAsGuest() {
+    sessionStorage.setItem(AUTH_CONFIG.guestKey, 'true');
+    updateUIAfterAuth();
+}
+
+function isGuest() {
+    return sessionStorage.getItem(AUTH_CONFIG.guestKey) === 'true';
+}
+
 // Logout
 function logout() {
     sessionStorage.removeItem(AUTH_CONFIG.sessionKey);
+    sessionStorage.removeItem(AUTH_CONFIG.guestKey);
     localStorage.removeItem(AUTH_CONFIG.rememberMeKey);
     setCookie(AUTH_CONFIG.cookieName, '', -1); // Delete cookie
-    updateUIAfterAuth();
+    // Redirect to home if on a protected page
+    if (window.location.pathname.includes('courseverseHTML.html')) {
+        updateUIAfterAuth();
+    } else {
+        window.location.href = 'courseverseHTML.html';
+    }
 }
 
 // ─────── Login Authentication ──────────────────────────────────
@@ -163,27 +180,31 @@ function loginUser(email, password) {
 
 // Update UI after authentication
 function updateUIAfterAuth() {
+    const greetScreen = document.getElementById('greet-screen');
     const authModal = document.getElementById('auth-modal');
     const userMenu = document.getElementById('user-menu');
     const userGreeting = document.getElementById('user-greeting');
     const session = getCurrentSession();
+    const guestMode = isGuest();
     
-    if (session) {
-        // User is logged in
+    if (session || guestMode) {
+        // User has entered the site (Auth or Guest)
+        if (greetScreen) greetScreen.classList.add('hidden');
         if (authModal) authModal.classList.add('hidden');
-        if (userMenu) {
+
+        if (session && userMenu) {
             userMenu.style.display = 'flex';
             const firstName = session.fullName.split(' ')[0];
             userGreeting.textContent = `Welcome, ${firstName}!`;
+            allowCourseAccess();
+        } else {
+            if (userMenu) userMenu.style.display = 'none';
+            blockCourseAccess();
         }
-        // Allow access to courses
-        allowCourseAccess();
     } else {
-        // User is not logged in
-        if (authModal) authModal.classList.remove('hidden');
+        // Show greet screen if totally new
+        if (greetScreen) greetScreen.classList.remove('hidden');
         if (userMenu) userMenu.style.display = 'none';
-        // Block course access
-        blockCourseAccess();
     }
 }
 
@@ -206,8 +227,8 @@ function blockCourseAccess() {
     
     if (coursePages.includes(pageFile)) {
         const session = getCurrentSession();
-        if (!session) {
-            // Redirect to home with message
+        if (!session || isGuest()) {
+            if (isGuest()) alert('Course pages are not available to guests. Please register!');
             window.location.href = 'courseverseHTML.html';
         }
     }
@@ -237,6 +258,7 @@ function setActiveAuthTab(tabName) {
     // Remove active class from all tabs and forms
     document.querySelectorAll('.auth-tab-btn').forEach(btn => btn.classList.remove('active'));
     document.querySelectorAll('.auth-form').forEach(form => form.classList.remove('active'));
+    document.getElementById('register-success')?.classList.remove('active');
     
     // Add active class to selected tab and form
     document.querySelector(`[data-tab="${tabName}"]`)?.classList.add('active');
@@ -315,14 +337,12 @@ document.addEventListener('DOMContentLoaded', () => {
             const messageEl = document.getElementById('register-message');
             
             if (registerResult.success) {
-                messageEl.textContent = registerResult.message;
-                messageEl.className = 'auth-message success';
                 registerForm.reset();
                 
-                // Switch to login tab
-                setTimeout(() => {
-                    setActiveAuthTab('login');
-                }, 1500);
+                // Show custom success screen
+                document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+                document.getElementById('register-success').classList.add('active');
+                document.querySelectorAll('.auth-tab-btn').forEach(b => b.classList.remove('active'));
             } else {
                 messageEl.textContent = registerResult.message;
                 messageEl.className = 'auth-message error';

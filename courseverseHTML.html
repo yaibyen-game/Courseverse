@@ -9,8 +9,22 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <!-- Greet/Landing Screen -->
+    <div id="greet-screen" class="greet-screen">
+        <div class="greet-content">
+            <div class="logo-large">Courseverse</div>
+            <h2>Master Your Craft</h2>
+            <p>Join our community of learners today.</p>
+            <div class="greet-buttons">
+                <button onclick="showAuthModal('login')" class="auth-btn">Log In</button>
+                <button onclick="showAuthModal('register')" class="auth-btn secondary">Register</button>
+                <button onclick="enterAsGuest()" class="guest-link">Continue as Guest</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Login/Register Modal -->
-    <div id="auth-modal" class="auth-modal">
+    <div id="auth-modal" class="auth-modal hidden">
         <div class="auth-modal-content">
             <div class="auth-tabs">
                 <button class="auth-tab-btn active" data-tab="login">Log In</button>
@@ -58,6 +72,13 @@
                 <button type="submit" class="auth-btn">Register</button>
                 <p class="auth-message" id="register-message"></p>
             </form>
+
+            <!-- Registration Success State -->
+            <div id="register-success" class="auth-form" style="text-align: center;">
+                <h2>Welcome!</h2>
+                <p>You are now registered, please log in and welcome new user!</p>
+                <button onclick="setActiveAuthTab('login')" class="auth-btn">Log In Now</button>
+            </div>
         </div>
     </div>
 
