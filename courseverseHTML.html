@@ -5,9 +5,62 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Courseverse - Your online learning platform">
     <title>Courseverse</title>
+    <script src="https://cdn.jsdelivr.net/npm/crypto-js@4.1.0/crypto-js.min.js"></script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <!-- Login/Register Modal -->
+    <div id="auth-modal" class="auth-modal">
+        <div class="auth-modal-content">
+            <div class="auth-tabs">
+                <button class="auth-tab-btn active" data-tab="login">Log In</button>
+                <button class="auth-tab-btn" data-tab="register">Register</button>
+            </div>
+
+            <!-- Login Tab -->
+            <form id="login-form" class="auth-form active" data-form="login">
+                <h2>Welcome Back</h2>
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" name="email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" name="password" required placeholder="••••••••">
+                </div>
+                <div class="form-group checkbox">
+                    <input type="checkbox" id="remember-me" name="rememberMe">
+                    <label for="remember-me">Remember me for 30 days</label>
+                </div>
+                <button type="submit" class="auth-btn">Log In</button>
+                <p class="auth-message" id="login-message"></p>
+            </form>
+
+            <!-- Register Tab -->
+            <form id="register-form" class="auth-form" data-form="register">
+                <h2>Create Account</h2>
+                <div class="form-group">
+                    <label for="register-name">Full Name</label>
+                    <input type="text" id="register-name" name="fullName" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email Address</label>
+                    <input type="email" id="register-email" name="email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" name="password" required placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm">Confirm Password</label>
+                    <input type="password" id="register-confirm" name="confirmPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="auth-btn">Register</button>
+                <p class="auth-message" id="register-message"></p>
+            </form>
+        </div>
+    </div>
+
     <!-- Header/Navigation -->
     <header>
         <nav aria-label="Primary navigation">
@@ -18,6 +71,10 @@
                 <li><a href="courses.html">Courses</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#contact">Contact</a></li>
+                <li id="user-menu" style="display: none;">
+                    <span id="user-greeting"></span>
+                    <button id="logout-btn" class="logout-btn">Logout</button>
+                </li>
             </ul>
         </nav>
     </header>
