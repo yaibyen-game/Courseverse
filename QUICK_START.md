@@ -79,7 +79,7 @@ Password: TestPass123
 
 ### JavaScript (`script.js`)
 - Complete authentication system
-- Session management
+- Firebase Integration
 - Course access protection
 - Mobile menu (original)
 - ~250 lines of new secure code
@@ -91,7 +91,7 @@ Password: TestPass123
 - ~200 lines of new styles
 
 ### HTML Files Modified
-- `courseverseHTML.html` - Added login modal + user menu
+- `courseware.html` - Integrated with Firebase Auth
 - `courses.html` - Added login modal + protection
 - `perspective.html` - Added auth check + modal
 - `lines.html` - Added auth check + modal

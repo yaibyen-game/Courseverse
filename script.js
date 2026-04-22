@@ -72,7 +72,7 @@ async function updateUIAfterAuth() {
     const userGreeting = document.getElementById('user-greeting');
     const guestMode = sessionStorage.getItem(GUEST_KEY) === 'true';
     const pageFile = window.location.pathname.split('/').pop().split('?')[0];
-    const isWelcomePage = !pageFile || pageFile === 'index.html' || pageFile === 'welcome.html';
+    const isWelcomePage = !pageFile || pageFile === 'index.html';
     const isPublicPage = isWelcomePage || pageFile === 'about.html';
     
     if (currentUser || guestMode) {
