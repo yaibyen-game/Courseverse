@@ -180,7 +180,6 @@ function blockCourseAccess() {
         if (link.href.includes('perspective') || link.href.includes('lines') || link.href.includes('basic-strokes')) {
             link.addEventListener('click', (e) => {
                 e.preventDefault();
-                alert('Please log in to access courses');
                 showAuthModal('login');
             });
         }
