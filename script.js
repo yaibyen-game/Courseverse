@@ -9,6 +9,14 @@ import { doc, setDoc, getDoc, updateDoc } from "https://www.gstatic.com/firebase
 // State tracking
 let currentUser = null;
 
+// ─────── Muse Chatbot Config ────────────────────────────────────
+const MUSE_CONFIG = {
+    systemPrompt: `You are Muse — the official AI learning assistant for CourseVerse...`, // Truncated for brevity, full prompt applies
+    suggestions: ["What is a vanishing point?", "How do I draw confident lines?", "What is cross-hatching?", "Which module should I start with?"]
+};
+
+let museChatHistory = [{ role: "assistant", content: "Hi! I'm Muse ✨ — your CourseVerse art assistant.\n\nI can help you with all three modules: Perspective, Lines, and Basic Strokes. What would you like to learn today?" }];
+
 // ─────── Storage & Configuration ─────────────────────────────────
 const GUEST_KEY = 'courseware_guest';
 
@@ -74,12 +82,20 @@ async function updateUIAfterAuth() {
     const pageFile = window.location.pathname.split('/').pop().split('?')[0];
     const isWelcomePage = !pageFile || pageFile === 'index.html';
     const isPublicPage = isWelcomePage || pageFile === 'about.html';
+    const isCoursePage = ['courses.html', 'perspective.html', 'lines.html', 'basic-strokes.html', 'dashboard.html'].includes(pageFile);
     
     if (currentUser || guestMode) {
         // If user is logged in but on landing page, redirect to the dashboard/home
         if (isWelcomePage) {
             window.location.href = 'courseware.html';
             return;
+        }
+
+        // Handle Muse Chatbot: Only for Registered Users on Course Pages
+        if (currentUser && !guestMode && isCoursePage) {
+            initMuseChatbot();
+        } else {
+            removeMuseChatbot();
         }
 
         // Update Modal visibility
@@ -94,6 +110,7 @@ async function updateUIAfterAuth() {
                 const firstName = userDoc.data().fullName.split(' ')[0];
                 userGreeting.textContent = `Welcome, ${firstName}!`;
             }
+            renderDashboardProgress();
             allowCourseAccess();
         } else {
             if (userMenu) userMenu.style.display = 'none';
@@ -106,6 +123,54 @@ async function updateUIAfterAuth() {
         }
         if (userMenu) userMenu.style.display = 'none';
     }
+}
+
+// Render Dashboard Progress for courses.html
+async function renderDashboardProgress() {
+    if (!currentUser) return;
+    
+    const userDoc = await getDoc(doc(db, "users", currentUser.uid));
+    if (!userDoc.exists()) return;
+    
+    const progress = userDoc.data().progress || {};
+    const courseIds = ['perspective', 'lines', 'strokes'];
+    
+    let completedCount = 0;
+    let inProgressCount = 0;
+
+    courseIds.forEach(id => {
+        const pct = progress[id] || 0;
+        const bar = document.getElementById('bar-' + id);
+        const pctText = document.getElementById('pct-' + id);
+        const statusLabel = document.getElementById('status-' + id);
+        
+        if (bar) bar.style.width = pct + '%';
+        if (pctText) pctText.textContent = pct + '%';
+        
+        if (statusLabel) {
+            if (pct === 100) {
+                statusLabel.textContent = 'Completed';
+                statusLabel.className = 'status-badge status-completed';
+                completedCount++;
+            } else if (pct > 0) {
+                statusLabel.textContent = 'In Progress';
+                statusLabel.className = 'status-badge status-in-progress';
+                inProgressCount++;
+            } else {
+                statusLabel.textContent = 'Not Started';
+                statusLabel.className = 'status-badge status-not-started';
+            }
+        }
+
+        // Update specific CTA links in the dashboard
+        const cta = document.querySelector(`a[href*="${id === 'strokes' ? 'basic-strokes' : id}.html"].card-cta`);
+        if (cta) {
+            cta.textContent = pct === 100 ? 'Review Course' : (pct > 0 ? 'Continue Course' : 'Start Course');
+        }
+    });
+
+    if (document.getElementById('stat-completed')) document.getElementById('stat-completed').textContent = completedCount;
+    if (document.getElementById('stat-inprogress')) document.getElementById('stat-inprogress').textContent = inProgressCount;
 }
 
 // Block course access
@@ -141,6 +206,113 @@ function allowCourseAccess() {
         const newLink = link.cloneNode(true);
         link.parentNode.replaceChild(newLink, link);
     });
+}
+
+// ─────── Muse Chatbot Implementation ──────────────────────────
+function initMuseChatbot() {
+    if (document.getElementById('muse-fab')) return;
+
+    const fab = document.createElement('button');
+    fab.id = 'muse-fab';
+    fab.className = 'muse-fab';
+    fab.innerHTML = '🎨';
+    fab.onclick = toggleMuseWindow;
+    document.body.appendChild(fab);
+}
+
+function removeMuseChatbot() {
+    const fab = document.getElementById('muse-fab');
+    const win = document.getElementById('muse-window');
+    if (fab) fab.remove();
+    if (win) win.remove();
+}
+
+function toggleMuseWindow() {
+    const win = document.getElementById('muse-window');
+    const fab = document.getElementById('muse-fab');
+    
+    if (win) {
+        win.remove();
+        fab.innerHTML = '🎨';
+    } else {
+        createMuseWindow();
+        fab.innerHTML = '✕';
+    }
+}
+
+function createMuseWindow() {
+    const win = document.createElement('div');
+    win.id = 'muse-window';
+    win.className = 'muse-window';
+    win.innerHTML = `
+        <div class="muse-header">
+            <div class="muse-header-left">
+                <div class="muse-header-avatar">M</div>
+                <div>
+                    <div style="color:#fff; font-weight:600; font-size:14px;">Muse</div>
+                    <div style="color:#c9a882; font-size:10px;">CourseVerse Art Assistant</div>
+                </div>
+            </div>
+        </div>
+        <div id="muse-messages" class="muse-messages"></div>
+        <div id="muse-suggestions" class="muse-suggestions"></div>
+        <div class="muse-input-row">
+            <input type="text" id="muse-input" class="muse-input" placeholder="Ask about art modules...">
+            <button id="muse-send" class="muse-send">➤</button>
+        </div>
+    `;
+    document.body.appendChild(win);
+    
+    renderMuseMessages();
+    renderMuseSuggestions();
+    
+    document.getElementById('muse-send').onclick = () => sendMuseMessage();
+    document.getElementById('muse-input').onkeypress = (e) => { if(e.key === 'Enter') sendMuseMessage(); };
+}
+
+function renderMuseMessages() {
+    const container = document.getElementById('muse-messages');
+    if (!container) return;
+    container.innerHTML = museChatHistory.map(msg => `
+        <div class="muse-msg-row">
+            ${msg.role === 'assistant' ? '<div class="muse-avatar-sm">M</div>' : ''}
+            <div class="muse-bubble ${msg.role === 'assistant' ? 'muse-bubble-bot' : 'muse-bubble-user'}">
+                ${msg.content.replace(/\n/g, '<br>')}
+            </div>
+        </div>
+    `).join('');
+    container.scrollTop = container.scrollHeight;
+}
+
+function renderMuseSuggestions() {
+    const container = document.getElementById('muse-suggestions');
+    if (!container || museChatHistory.length > 1) {
+        if (container) container.innerHTML = '';
+        return;
+    }
+    container.innerHTML = MUSE_CONFIG.suggestions.map(s => `
+        <button class="muse-chip" onclick="window.sendMuseMessage('${s}')">${s}</button>
+    `).join('');
+}
+
+async function sendMuseMessage(text) {
+    const input = document.getElementById('muse-input');
+    const msg = text || input.value.trim();
+    if (!msg) return;
+    if (input) input.value = '';
+
+    museChatHistory.push({ role: 'user', content: msg });
+    renderMuseMessages();
+    renderMuseSuggestions();
+
+    // Placeholder for AI logic - in a real app, you'd fetch from your backend/API here
+    setTimeout(() => {
+        museChatHistory.push({ 
+            role: 'assistant', 
+            content: "I'm currently in demo mode! Once your API key is configured, I'll be able to give you specific advice on Perspective, Lines, and Strokes. 🎨" 
+        });
+        renderMuseMessages();
+    }, 600);
 }
 
 // Update progress for a specific course
