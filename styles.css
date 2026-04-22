@@ -364,15 +364,6 @@ footer p {
 
 .landing-left {
     flex: 1;
-    background-color: #F5F5F5;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 2rem;
-}
-
-.landing-right {
-    flex: 1.2;
     background-color: #140F0E;
     color: white;
     display: flex;
@@ -381,13 +372,23 @@ footer p {
     padding: 5rem;
 }
 
-.landing-right .logo-large {
+.landing-right {
+    flex: 1;
+    background-color: #F5F5F5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    color: #333;
+}
+
+.landing-left .logo-large {
     font-size: 5rem;
     font-weight: 700;
     margin-bottom: 1rem;
 }
 
-.landing-right h2 {
+.landing-left h2 {
     font-size: 2.5rem;
     margin-bottom: 1.5rem;
     color: #AB9F8F;
@@ -406,13 +407,13 @@ footer p {
 
 @media (max-width: 768px) {
     .landing-page {
-        flex-direction: column-reverse;
+        flex-direction: column;
     }
-    .landing-right {
+    .landing-left {
         padding: 2rem;
         flex: 0.5;
     }
-    .landing-right .logo-large {
+    .landing-left .logo-large {
         font-size: 3rem;
     }
 }

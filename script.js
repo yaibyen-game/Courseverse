@@ -174,8 +174,8 @@ async function updateUIAfterAuth() {
     const userMenu = document.getElementById('user-menu');
     const userGreeting = document.getElementById('user-greeting');
     const guestMode = sessionStorage.getItem(AUTH_CONFIG.guestKey) === 'true';
-    const pageFile = window.location.pathname.split('/').pop();
-    const isWelcomePage = pageFile === 'index.html' || pageFile === 'welcome.html' || pageFile === '';
+    const pageFile = window.location.pathname.split('/').pop().split('?')[0];
+    const isWelcomePage = !pageFile || pageFile === 'index.html' || pageFile === 'welcome.html';
     
     if (currentUser || guestMode) {
         // If user is logged in but on landing page, redirect to the dashboard/home
@@ -292,6 +292,18 @@ onAuthStateChanged(auth, (user) => {
 
 document.addEventListener('DOMContentLoaded', () => {
     // Initialize auth UI
+
+    // Guest button handler
+    const guestBtn = document.getElementById('guest-btn');
+    if (guestBtn) {
+        guestBtn.addEventListener('click', enterAsGuest);
+    }
+
+    // Success state button handler
+    const successLoginBtn = document.getElementById('success-login-btn');
+    if (successLoginBtn) {
+        successLoginBtn.addEventListener('click', () => setActiveAuthTab('login'));
+    }
 
     // Auth tab switching
     document.querySelectorAll('.auth-tab-btn').forEach(btn => {
