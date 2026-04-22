@@ -10,10 +10,45 @@
 </head>
 <body>
     <div id="greet-screen" class="landing-page">
+        <style>
+            *, *::before, *::after { box-sizing: border-box; }
+            body, html { margin: 0; padding: 0; height: 100%; background-color: #140F0E; font-family: 'cormorantgaramond-light', serif; }
+            .landing-page { display: flex; width: 100%; height: 100vh; overflow: hidden; }
+            .landing-left { flex: 1; background-color: #140F0E; display: flex; flex-direction: column; justify-content: center; padding: 4rem; color: #FFFFFF; }
+            .landing-left h1 { color: #7CA7DC; font-size: 4rem; margin-bottom: 0.5rem; }
+            .landing-left .slogan { color: #7CA7DC; font-size: 1.5rem; margin-bottom: 3rem; font-style: italic; }
+            .about-section h2 { color: #7CA7DC; font-size: 1.2rem; letter-spacing: 2px; margin-bottom: 1rem; }
+            .about-section p { font-size: 1rem; line-height: 1.8; color: rgba(255, 255, 255, 0.8); max-width: 500px; }
+            .landing-right { flex: 1; background-color: #F5F5F5; display: flex; justify-content: center; align-items: center; padding: 2rem; }
+            .auth-container { width: 100%; max-width: 400px; background: #FFFFFF; padding: 3rem; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+            .auth-tabs { display: flex; gap: 2rem; margin-bottom: 2rem; border-bottom: 1px solid #EEE; }
+            .auth-tab-btn { background: none; border: none; padding-bottom: 1rem; cursor: pointer; font-size: 1rem; color: #999; position: relative; }
+            .auth-tab-btn.active { color: #140F0E; font-weight: bold; }
+            .auth-tab-btn.active::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 100%; height: 2px; background: #140F0E; }
+            .auth-form { display: none; }
+            .auth-form.active { display: block; }
+            .form-group { margin-bottom: 1.2rem; }
+            .form-group label { display: block; font-size: 0.85rem; color: #666; margin-bottom: 0.5rem; }
+            .form-group input { width: 100%; padding: 0.8rem; border: 1px solid #DDD; border-radius: 6px; font-size: 1rem; outline: none; transition: border-color 0.2s; }
+            .form-group input:focus { border-color: #7CA7DC; }
+            .auth-btn { width: 100%; padding: 1rem; background: #140F0E; color: #FFF; border: none; border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+            .auth-btn:hover { background: #333; }
+            .auth-message { font-size: 0.85rem; color: #e74c3c; margin-top: 1rem; text-align: center; }
+            .guest-link { display: block; text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: #888; background: none; border: none; cursor: pointer; text-decoration: underline; }
+            @media (max-width: 768px) { .landing-page { flex-direction: column; height: auto; } .landing-left { padding: 2rem; } .landing-left h1 { font-size: 2.5rem; } }
+        </style>
+
         <div class="landing-left">
-            <div class="logo-large">Courseverse</div>
-            <h2>Master Your Craft</h2>
-            <p>Your gateway to quality online education and skill development. Join our community of artists today.</p>
+            <h1>Courseverse</h1>
+            <p class="slogan">we provide art tips for you</p>
+            
+            <div class="about-section">
+                <h2>ABOUT</h2>
+                <h3>why create this courseware?</h3>
+                <p>The digital art courseware is designed to assist beginner artists in creating digital illustrations rooted in fundamental art concepts.</p>
+                <p>We are here to create a courseware that has some basic introduction to arts and some fundamentals needed when accomplishing such tasks. 
+                   Such as your urges and desire to draw, we are here to help and provide one for you. No hidden fees, just some basic tutorials, some in one.</p>
+            </div>
         </div>
 
         <div class="landing-right">

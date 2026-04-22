@@ -176,6 +176,7 @@ async function updateUIAfterAuth() {
     const guestMode = sessionStorage.getItem(AUTH_CONFIG.guestKey) === 'true';
     const pageFile = window.location.pathname.split('/').pop().split('?')[0];
     const isWelcomePage = !pageFile || pageFile === 'index.html' || pageFile === 'welcome.html';
+    const isPublicPage = isWelcomePage || pageFile === 'about.html';
     
     if (currentUser || guestMode) {
         // If user is logged in but on landing page, redirect to the dashboard/home
@@ -203,7 +204,7 @@ async function updateUIAfterAuth() {
         }
     } else {
         // Not logged in: Redirect to welcome if trying to access main site
-        if (!isWelcomePage) {
+        if (!isPublicPage) {
             window.location.href = 'index.html';
         }
         if (userMenu) userMenu.style.display = 'none';

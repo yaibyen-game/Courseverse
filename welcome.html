@@ -15,173 +15,103 @@
             padding: 0;
             height: 100%;
             background-color: #140F0E;
-            font-family: 'Segoe UI', sans-serif;
+            font-family: 'cormorantgaramond-light', serif;
         }
 
-        /* ── Outer card wrapper ── */
         .landing-page {
             display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 2rem;
-        }
-
-        .landing-card {
-            display: flex;
             width: 100%;
-            max-width: 900px;
-            min-height: 520px;
-            border-radius: 20px;
+            height: 100vh;
             overflow: hidden;
-            box-shadow: 0 30px 80px rgba(0,0,0,0.6);
         }
 
-        /* ── Left panel ── */
         .landing-left {
             flex: 1;
-            background-color: #1E1A2E;
+            background-color: #140F0E;
             display: flex;
             flex-direction: column;
-            justify-content: flex-end;
-            align-items: center;
-            padding: 2.5rem 2rem;
-            position: relative;
-            overflow: hidden;
+            justify-content: center;
+            padding: 4rem;
+            color: #FFFFFF;
         }
 
-        /* Starfield background */
-        .landing-left::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background:
-                radial-gradient(circle at 20% 30%, rgba(124,167,220,0.15) 0%, transparent 50%),
-                radial-gradient(circle at 75% 60%, rgba(124,167,220,0.08) 0%, transparent 40%);
-        }
-
-        /* Decorative moon/glow */
-        .left-illustration {
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1.5rem;
-        }
-
-        .moon-glow {
-            width: 110px;
-            height: 110px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 35% 35%, #FFD97D, #F4A63A);
-            box-shadow:
-                0 0 40px 15px rgba(244,166,58,0.35),
-                0 0 80px 30px rgba(124,167,220,0.15);
-            position: relative;
-        }
-
-        /* Small stars */
-        .stars {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-        }
-        .star {
-            position: absolute;
-            background: #fff;
-            border-radius: 50%;
-            opacity: 0.7;
-        }
-
-        .left-text {
-            text-align: center;
-            color: #fff;
-            z-index: 1;
-        }
-        .left-text .logo-large {
-            font-size: 2rem;
-            font-weight: 700;
+        .landing-left h1 {
             color: #7CA7DC;
-            margin-bottom: 0.4rem;
-        }
-        .left-text p {
-            font-size: 0.85rem;
-            color: rgba(255,255,255,0.55);
-            margin: 0;
-        }
-        .left-tip {
-            font-size: 0.75rem;
-            color: rgba(255,255,255,0.35);
-            z-index: 1;
-            text-align: center;
-            margin-top: 1rem;
+            font-size: 4rem;
+            margin-bottom: 0.5rem;
         }
 
-        /* ── Right panel ── */
+        .landing-left .slogan {
+            color: #7CA7DC;
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            font-style: italic;
+        }
+
+        .about-section h2 {
+            color: #7CA7DC;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .about-section p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 500px;
+        }
+
         .landing-right {
             flex: 1;
             background-color: #F5F5F5;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 2.5rem 2rem;
+            padding: 2rem;
         }
 
         .auth-container {
             width: 100%;
-            max-width: 340px;
+            max-width: 400px;
+            background: #FFFFFF;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
         }
 
-        .auth-greeting {
-            margin-bottom: 1.5rem;
-        }
-        .auth-greeting h1 {
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: #1a1a2e;
-            margin: 0 0 0.2rem;
-        }
-        .auth-greeting p {
-            font-size: 0.95rem;
-            color: #666;
-            margin: 0;
-        }
-
-        /* Tabs */
         .auth-tabs {
             display: flex;
-            gap: 1.5rem;
-            margin-bottom: 1.5rem;
-            border-bottom: 2px solid #e0e0e0;
-            padding-bottom: 0.5rem;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #EEE;
         }
+
         .auth-tab-btn {
             background: none;
             border: none;
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: #aaa;
+            padding-bottom: 1rem;
             cursor: pointer;
-            padding: 0;
+            font-size: 1rem;
+            color: #999;
             position: relative;
-            transition: color 0.2s;
         }
+
         .auth-tab-btn.active {
-            color: #7CA7DC;
+            color: #140F0E;
+            font-weight: bold;
         }
+
         .auth-tab-btn.active::after {
             content: '';
             position: absolute;
-            bottom: -0.55rem;
-            left: 0; right: 0;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
             height: 2px;
-            background: #7CA7DC;
-            border-radius: 2px;
+            background: #140F0E;
         }
 
-        /* Forms */
         .auth-form { display: none; }
         .auth-form.active { display: block; }
 
@@ -221,11 +151,11 @@
 
         .auth-btn {
             width: 100%;
-            padding: 0.75rem;
-            background: #7CA7DC;
-            color: #fff;
+            padding: 1rem;
+            background: #140F0E;
+            color: #FFF;
             border: none;
-            border-radius: 8px;
+            border-radius: 6px;
             font-size: 1rem;
             font-weight: 600;
             cursor: pointer;
@@ -254,47 +184,27 @@
         }
         .guest-link:hover { color: #555; }
 
-        /* Register success */
-        #register-success {
-            text-align: center;
-        }
-        #register-success h2 { color: #1a1a2e; }
-        #register-success p  { color: #666; }
-
-        /* ── Responsive ── */
-        @media (max-width: 640px) {
-            .landing-card { flex-direction: column; }
-            .landing-left { min-height: 220px; justify-content: center; }
+        @media (max-width: 768px) {
+            .landing-page { flex-direction: column; height: auto; }
+            .landing-left { padding: 2rem; }
+            .landing-left h1 { font-size: 2.5rem; }
         }
     </style>
 </head>
 <body>
     <div id="greet-screen" class="landing-page">
-        <div class="landing-card">
-
-            <!-- LEFT: Illustration panel -->
-            <div class="landing-left">
-                <!-- Scattered stars -->
-                <div class="stars">
-                    <div class="star" style="width:3px;height:3px;top:12%;left:18%"></div>
-                    <div class="star" style="width:2px;height:2px;top:25%;left:70%"></div>
-                    <div class="star" style="width:4px;height:4px;top:40%;left:55%"></div>
-                    <div class="star" style="width:2px;height:2px;top:60%;left:25%"></div>
-                    <div class="star" style="width:3px;height:3px;top:70%;left:80%"></div>
-                    <div class="star" style="width:2px;height:2px;top:15%;left:45%"></div>
-                    <div class="star" style="width:3px;height:3px;top:80%;left:40%"></div>
-                </div>
-
-                <div class="left-illustration">
-                    <div class="moon-glow"></div>
-                    <div class="left-text">
-                        <div class="logo-large">Courseverse</div>
-                        <p>Master Your Craft</p>
-                    </div>
-                </div>
-
-                <div class="left-tip">Log in to access your full learning experience</div>
+        <div class="landing-left">
+            <h1>Courseverse</h1>
+            <p class="slogan">we provide art tips for you</p>
+            
+            <div class="about-section">
+                <h2>ABOUT</h2>
+                <h3>why create this courseware?</h3>
+                <p>The digital art courseware is designed to assist beginner artists in creating digital illustrations rooted in fundamental art concepts.</p>
+                <p>We are here to create a courseware that has some basic introduction to arts and some fundamentals needed when accomplishing such tasks. 
+                   Such as your urges and desire to draw, we are here to help and provide one for you. No hidden fees, just some basic tutorials, some in one.</p>
             </div>
+        </div>
 
             <!-- RIGHT: Auth forms -->
             <div class="landing-right">

@@ -49,11 +49,16 @@ nav ul {
 nav a {
     color: white;
     text-decoration: none;
-    transition: opacity 0.3s ease;
+    transition: all 0.3s ease;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    border: 1px solid transparent;
 }
 
 nav a:hover {
-    opacity: 0.8;
+    background-color: rgba(124, 167, 220, 0.1);
+    border-color: #7CA7DC;
+    color: #7CA7DC;
 }
 
 /* Mobile Menu Toggle */
@@ -365,7 +370,7 @@ footer p {
 .landing-left {
     flex: 1;
     background-color: #140F0E;
-    color: white;
+    color: #FFFFFF;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -384,6 +389,7 @@ footer p {
 
 .landing-left .logo-large {
     font-size: 5rem;
+    color: #7CA7DC;
     font-weight: 700;
     margin-bottom: 1rem;
 }
@@ -391,7 +397,7 @@ footer p {
 .landing-left h2 {
     font-size: 2.5rem;
     margin-bottom: 1.5rem;
-    color: #AB9F8F;
+    color: #7CA7DC;
 }
 
 @keyframes slideUp {

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Courseverse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --dark:   #140F0E;
+            --blue:   #7CA7DC;
+            --light:  #F5F2EE;
+            --muted:  #9a8f8a;
+            --accent: #C4A882;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--dark);
+            color: #fff;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(20,15,14,0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(124,167,220,0.12);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 3rem;
+        }
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--blue);
+            text-decoration: none;
+        }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a {
+            color: rgba(255,255,255,0.65);
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--blue); }
+
+        /* ── HERO BANNER ── */
+        .about-hero {
+            background: linear-gradient(135deg, #1E1A2E 0%, #140F0E 60%);
+            padding: 6rem 3rem 5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 0%, rgba(124,167,220,0.12) 0%, transparent 70%);
+        }
+        .about-hero .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--blue);
+            border: 1px solid rgba(124,167,220,0.35);
+            border-radius: 100px;
+            padding: 0.3rem 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .about-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 5vw, 4rem);
+            font-weight: 700;
+            line-height: 1.15;
+            color: #fff;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        .about-hero h1 em {
+            font-style: italic;
+            color: var(--blue);
+        }
+        .about-hero p {
+            max-width: 680px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.65);
+            position: relative;
+        }
+
+        /* ── DIVIDER ── */
+        .divider {
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--blue), var(--accent), transparent);
+        }
+
+        /* ── ALTERNATING SECTIONS (like reference) ── */
+        .feature-section {
+            display: flex;
+            align-items: stretch;
+            min-height: 420px;
+        }
+        .feature-section.reverse { flex-direction: row-reverse; }
+
+        .feature-img {
+            flex: 1;
+            min-height: 380px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        /* Placeholder image panels with gradient + label */
+        .feature-img .img-label {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: rgba(255,255,255,0.15);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .bg-perspective {
+            background: linear-gradient(135deg, #1a2535 0%, #0d1b2a 100%);
+        }
+        .bg-lines {
+            background: linear-gradient(135deg, #1e1e1e 0%, #2a1f0e 100%);
+        }
+        .bg-strokes {
+            background: linear-gradient(135deg, #0e1a1a 0%, #0d2020 100%);
+        }
+
+        /* Grid overlay for perspective panel */
+        .bg-perspective .grid-overlay {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(124,167,220,0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(124,167,220,0.07) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .bg-perspective .vanish-lines {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+        .bg-perspective .vanish-lines::before,
+        .bg-perspective .vanish-lines::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            height: 0;
+            border-left: 1px solid rgba(124,167,220,0.3);
+            transform-origin: bottom center;
+        }
+        .vline {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            height: 100%;
+            width: 1px;
+            background: linear-gradient(to top, rgba(124,167,220,0.4), transparent);
+            transform-origin: bottom center;
+        }
+
+        /* Stroke lines for lines panel */
+        .lines-art {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 2rem;
+        }
+        .stroke-line {
+            height: 2px;
+            border-radius: 2px;
+            background: rgba(196,168,130,0.4);
+        }
+
+        /* Brush strokes for basic strokes panel */
+        .strokes-art {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .brush {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.18;
+        }
+
+        .feature-text {
+            flex: 1;
+            background: var(--light);
+            color: #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem 4.5rem;
+        }
+        .feature-section.reverse .feature-text {
+            background: #fff;
+        }
+
+        .feature-text .category-tag {
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--blue);
+            font-weight: 500;
+            margin-bottom: 0.8rem;
+        }
+        .feature-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3vw, 2.4rem);
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 1.2rem;
+            line-height: 1.2;
+        }
+        .feature-text p {
+            font-size: 0.97rem;
+            line-height: 1.85;
+            color: #555;
+            margin-bottom: 1rem;
+        }
+        .feature-text p:last-of-type { margin-bottom: 0; }
+
+        .learn-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.8rem;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--blue);
+            text-decoration: none;
+            letter-spacing: 0.04em;
+            transition: gap 0.2s;
+        }
+        .learn-more:hover { gap: 0.8rem; }
+        .learn-more::after { content: '→'; }
+
+        /* ── MISSION STRIP ── */
+        .mission-strip {
+            background: #1E1A2E;
+            padding: 5rem 3rem;
+            text-align: center;
+            border-top: 1px solid rgba(124,167,220,0.1);
+            border-bottom: 1px solid rgba(124,167,220,0.1);
+        }
+        .mission-strip blockquote {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.3rem, 2.5vw, 2rem);
+            font-style: italic;
+            color: rgba(255,255,255,0.85);
+            max-width: 760px;
+            margin: 0 auto 1.5rem;
+            line-height: 1.6;
+        }
+        .mission-strip blockquote em { color: var(--blue); font-style: normal; }
+        .mission-strip cite {
+            font-size: 0.82rem;
+            color: var(--muted);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: #0c0908;
+            padding: 2rem 3rem;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.82rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        footer a { color: var(--blue); text-decoration: none; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .feature-section, .feature-section.reverse {
+                flex-direction: column;
+            }
+            .feature-img { min-height: 260px; }
+            .feature-text { padding: 2.5rem 2rem; }
+            nav { padding: 1rem 1.5rem; }
+            .nav-links { gap: 1.2rem; }
+            .about-hero { padding: 4rem 1.5rem 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <a href="courseverseHTML.html" class="nav-logo">Courseverse</a>
+        <ul class="nav-links">
+            <li><a href="courseverseHTML.html">Home</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="about-hero">
+        <div class="tag">About Courseverse</div>
+        <h1>Why did we create<br><em>this courseware?</em></h1>
+        <p>
+            The digital art courseware is designed to assist beginner artists in creating digital illustrations
+            rooted in fundamental art concepts. We are here to provide a space where your urge and desire to
+            draw is met with the right guidance — no hidden fees, just honest, foundational tutorials all in one place.
+        </p>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- SECTION 1: Perspective -->
+    <div class="feature-section">
+        <div class="feature-img bg-perspective">
+            <div class="grid-overlay"></div>
+            <!-- Vanishing point lines -->
+            <div style="position:absolute;inset:0;overflow:hidden;">
+                <div class="vline" style="transform: rotate(-35deg); transform-origin: bottom center; left:50%; opacity:0.5;"></div>
+                <div class="vline" style="transform: rotate(-20deg); transform-origin: bottom center; left:50%; opacity:0.4;"></div>
+                <div class="vline" style="transform: rotate(-5deg);  transform-origin: bottom center; left:50%; opacity:0.35;"></div>
+                <div class="vline" style="transform: rotate(10deg);  transform-origin: bottom center; left:50%; opacity:0.4;"></div>
+                <div class="vline" style="transform: rotate(25deg);  transform-origin: bottom center; left:50%; opacity:0.5;"></div>
+                <!-- Horizon line -->
+                <div style="position:absolute;top:45%;left:0;right:0;height:1px;background:rgba(124,167,220,0.35);"></div>
+                <!-- VP dot -->
+                <div style="position:absolute;top:calc(45% - 5px);left:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:rgba(124,167,220,0.8);box-shadow:0 0 12px rgba(124,167,220,0.6);"></div>
+            </div>
+            <div class="img-label">Perspective</div>
+        </div>
+        <div class="feature-text">
+            <div class="category-tag">Module 01 — Overview</div>
+            <h2>Understanding Perspective</h2>
+            <p>
+                Perspective is the foundation of believable art. It is what gives a flat drawing the illusion of
+                depth, distance, and three-dimensional space. Without it, even the most detailed artwork can feel flat and unconvincing.
+            </p>
+            <p>
+                In this module, you will be introduced to one-point and two-point perspective, horizon lines,
+                vanishing points, and how objects relate to the viewer's eye level — essential tools every
+                artist needs before picking up a stylus.
+            </p>
+            <a href="perspective.html" class="learn-more">Explore the Perspective course</a>
+        </div>
+    </div>
+
+    <!-- SECTION 2: Lines (reversed) -->
+    <div class="feature-section reverse">
+        <div class="feature-img bg-lines">
+            <!-- Animated stroke lines -->
+            <div class="lines-art">
+                <div class="stroke-line" style="width:85%;"></div>
+                <div class="stroke-line" style="width:60%;background:rgba(124,167,220,0.5);height:3px;"></div>
+                <div class="stroke-line" style="width:75%;"></div>
+                <div class="stroke-line" style="width:45%;height:1px;"></div>
+                <div class="stroke-line" style="width:90%;background:rgba(196,168,130,0.45);height:4px;"></div>
+                <div class="stroke-line" style="width:55%;"></div>
+                <div class="stroke-line" style="width:70%;background:rgba(124,167,220,0.3);height:2px;"></div>
+                <div class="stroke-line" style="width:80%;"></div>
+                <div class="stroke-line" style="width:40%;height:1px;background:rgba(196,168,130,0.3);"></div>
+            </div>
+            <div class="img-label">Lines</div>
+        </div>
+        <div class="feature-text">
+            <div class="category-tag">Module 02 — Overview</div>
+            <h2>Mastering Line Control</h2>
+            <p>
+                A line is the most basic element of any drawing, yet mastering it takes deliberate practice.
+                Confident, controlled lines are what separate a seasoned artist from a beginner — they
+                communicate direction, weight, rhythm, and intention all at once.
+            </p>
+            <p>
+                This module covers line types, pressure control, gesture lines, and how to build steadiness
+                through repetition. You will practice straight lines, curves, and contour lines that form
+                the building blocks of every illustration.
+            </p>
+            <a href="lines.html" class="learn-more">Explore the Lines course</a>
+        </div>
+    </div>
+
+    <!-- SECTION 3: Basic Strokes -->
+    <div class="feature-section">
+        <div class="feature-img bg-strokes">
+            <!-- Abstract brush blobs -->
+            <div class="strokes-art">
+                <div class="brush" style="width:200px;height:80px;background:#7CA7DC;top:20%;left:10%;transform:rotate(-12deg);border-radius:40%;"></div>
+                <div class="brush" style="width:160px;height:60px;background:#C4A882;top:50%;left:30%;transform:rotate(8deg);border-radius:50%;"></div>
+                <div class="brush" style="width:220px;height:70px;background:#7CA7DC;top:65%;left:5%;transform:rotate(-5deg);border-radius:35%;"></div>
+                <div class="brush" style="width:130px;height:50px;background:#fff;top:35%;left:55%;transform:rotate(15deg);border-radius:45%;"></div>
+                <div class="brush" style="width:180px;height:65px;background:#C4A882;top:75%;left:45%;transform:rotate(-10deg);border-radius:40%;"></div>
+            </div>
+            <div class="img-label">Basic Strokes</div>
+        </div>
+        <div class="feature-text">
+            <div class="category-tag">Module 03 — Overview</div>
+            <h2>Building with Basic Strokes</h2>
+            <p>
+                Every complex illustration is built from a vocabulary of simple strokes. Learning to produce
+                these marks consistently — with the right pressure, angle, and flow — gives you the raw
+                material to construct anything you can imagine.
+            </p>
+            <p>
+                In this module you will practice hatching, cross-hatching, stippling, blending, and
+                curved stroke variations. By the end, these marks will feel natural and your hand will
+                begin to move with purpose rather than uncertainty.
+            </p>
+            <a href="basic-strokes.html" class="learn-more">Explore the Basic Strokes course</a>
+        </div>
+    </div>
+
+    <!-- MISSION STRIP -->
+    <div class="mission-strip">
+        <blockquote>
+            "We believe every aspiring artist deserves access to <em>clear, structured, and honest</em>
+            foundational art education — regardless of background or budget."
+        </blockquote>
+        <cite>— The Courseverse Team</cite>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025 Courseverse · Built for aspiring artists · <a href="about.html">About</a> · <a href="#">Contact</a></p>
+    </footer>
+
+</body>
+</html>
