@@ -3,651 +3,173 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Courseverse — Courses & Dashboard">
-    <title>Courses | Courseverse</title>
+    <meta name="description" content="Courseware - Your online learning platform">
+    <title>Courseware</title>
     <script src="https://cdn.jsdelivr.net/npm/crypto-js@4.1.0/crypto-js.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
-            --dark:    #140F0E;
-            --dark2:   #1a1510;
-            --dark3:   #0f0c0b;
-            --blue:    #7CA7DC;
-            --accent:  #C4A882;
-            --light:   #F5F2EE;
-            --muted:   #9a8f8a;
-            --success: #4CAF82;
-            --border:  rgba(124,167,220,0.12);
+            --dark:   #140F0E;
+            --blue:   #7CA7DC;
+            --accent: #C4A882;
+            --light:  #F5F2EE;
+            --muted:  #9a8f8a;
         }
 
-        html { scroll-behavior: smooth; }
-        body { font-family: 'DM Sans', sans-serif; background: var(--dark); color: #fff; min-height: 100vh; }
+        body { font-family: 'DM Sans', sans-serif; background-color: var(--dark); color: #fff; }
 
-        /* ── NAV ── */
+        /* ── NAV (from about.html) ── */
         nav {
-            position: sticky; top: 0; z-index: 100;
+            position: sticky;
+            top: 0;
+            z-index: 100;
             background: rgba(20,15,14,0.92);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-            display: flex; align-items: center; justify-content: space-between;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(124,167,220,0.12);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
             padding: 1rem 3rem;
         }
         .nav-logo {
             font-family: 'Playfair Display', serif;
-            font-size: 1.4rem; color: var(--blue); text-decoration: none;
+            font-size: 1.4rem;
+            color: var(--blue);
+            text-decoration: none;
         }
-        .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
         .nav-links a {
-            color: rgba(255,255,255,0.65); text-decoration: none;
-            font-size: 0.9rem; letter-spacing: 0.05em; text-transform: uppercase;
+            color: rgba(255,255,255,0.65);
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
             transition: color 0.2s;
         }
-        .nav-links a:hover, .nav-links a.active { color: var(--blue); }
-        #user-menu { display: none; align-items: center; gap: 0.8rem; }
-        #user-greeting { font-size: 0.85rem; color: var(--accent); }
-        .logout-btn {
-            background: none; border: 1px solid rgba(124,167,220,0.3);
-            color: rgba(255,255,255,0.5); font-size: 0.78rem; padding: 0.3rem 0.8rem;
-            border-radius: 6px; cursor: pointer; transition: all 0.2s;
-            letter-spacing: 0.05em; text-transform: uppercase;
-        }
-        .logout-btn:hover { border-color: var(--blue); color: var(--blue); }
+        .nav-links a:hover,
+        .nav-links a.active { color: var(--blue); }
 
-        /* ── DIVIDER ── */
-        .divider {
-            height: 3px;
-            background: linear-gradient(90deg, transparent, var(--blue), var(--accent), transparent);
-        }
+        /* ── REST OF PAGE STYLES ── */
+        main { max-width: 100%; padding: 0; margin: 0; }
 
-        /* ── DASHBOARD HERO ── */
-        .dash-hero {
-            background: linear-gradient(135deg, #1E1A2E 0%, #140F0E 70%);
-            padding: 4rem 3rem 3.5rem;
-            position: relative; overflow: hidden;
-        }
-        .dash-hero::before {
-            content: '';
-            position: absolute; inset: 0;
-            background: radial-gradient(ellipse at 60% 0%, rgba(124,167,220,0.1) 0%, transparent 65%);
-            pointer-events: none;
-        }
-        .dash-hero-inner {
-            max-width: 1100px; margin: 0 auto;
-            display: flex; align-items: flex-end; justify-content: space-between;
-            gap: 2rem; flex-wrap: wrap;
-        }
-        .dash-tag {
-            display: inline-block; font-size: 0.72rem; letter-spacing: 0.2em;
-            text-transform: uppercase; color: var(--blue);
-            border: 1px solid rgba(124,167,220,0.35); border-radius: 100px;
-            padding: 0.3rem 1rem; margin-bottom: 1rem;
-        }
-        .dash-hero h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(2rem, 4vw, 3rem); font-weight: 700;
-            line-height: 1.15; color: #fff; margin-bottom: 0.6rem;
-        }
-        .dash-hero h1 em { font-style: italic; color: var(--blue); }
-        .dash-hero p { color: rgba(255,255,255,0.5); font-size: 0.95rem; max-width: 480px; }
+        .hero { background: linear-gradient(135deg, #1E1A2E 0%, #140F0E 60%); padding: 7rem 2rem 6rem; position: relative; overflow: hidden; text-align: center; }
+        .hero-tag { display: inline-block; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue); border: 1px solid rgba(124,167,220,0.35); border-radius: 100px; padding: 0.3rem 1rem; margin-bottom: 1.8rem; }
+        .hero h2 { font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 700; line-height: 1.15; color: #fff; margin-bottom: 1.2rem; }
+        .hero h2 em { font-style: italic; color: var(--blue); }
+        .btn { display: inline-block; padding: 0.85rem 2.4rem; background: var(--blue); color: #fff; text-decoration: none; border-radius: 8px; font-weight: 600; }
+        .divider { height: 3px; background: linear-gradient(90deg, transparent, var(--blue), var(--accent), transparent); }
 
-        /* Progress summary pills */
-        .dash-stats {
-            display: flex; gap: 1rem; flex-wrap: wrap;
-        }
-        .stat-pill {
-            background: rgba(124,167,220,0.08);
-            border: 1px solid rgba(124,167,220,0.18);
-            border-radius: 12px; padding: 1rem 1.4rem;
-            text-align: center; min-width: 100px;
-        }
-        .stat-pill .stat-num {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem; color: var(--blue); line-height: 1;
-        }
-        .stat-pill .stat-label {
-            font-size: 0.72rem; text-transform: uppercase;
-            letter-spacing: 0.1em; color: var(--muted); margin-top: 0.3rem;
-        }
+        #courses { background: var(--dark); padding: 5rem 3rem; }
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; max-width: 1100px; margin: 0 auto; }
+        .card { background: #1a1510; border: 1px solid rgba(124,167,220,0.1); border-radius: 14px; padding: 2rem; transition: transform 0.25s; }
+        .card:hover { transform: translateY(-6px); border-color: rgba(124,167,220,0.35); }
 
-        /* ── COURSE GRID ── */
-        .courses-section {
-            padding: 4rem 3rem 6rem;
-            max-width: 1100px; margin: 0 auto;
-        }
-        .section-heading {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem; color: #fff; margin-bottom: 0.4rem;
-        }
-        .section-sub {
-            color: var(--muted); font-size: 0.9rem; margin-bottom: 2.5rem;
-        }
+        .about-summary { display: flex; align-items: stretch; border-top: 3px solid var(--blue); }
+        .about-summary-text { flex: 1; padding: 4rem 4.5rem; background: #1a1510; }
+        .about-summary-cards { flex: 1; background: #0f0c0b; display: flex; flex-direction: column; }
+        .mini-card { display: flex; align-items: center; gap: 1.2rem; padding: 1.6rem 2.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); text-decoration: none; color: inherit; }
 
-        .course-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 1.8rem;
-        }
-
-        /* ── COURSE CARD ── */
-        .course-card {
-            background: var(--dark2);
-            border: 1px solid rgba(124,167,220,0.1);
-            border-radius: 18px; overflow: hidden;
-            display: flex; flex-direction: column;
-            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-            text-decoration: none; color: inherit;
-        }
-        .course-card:hover {
-            transform: translateY(-8px);
-            border-color: rgba(124,167,220,0.4);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-        }
-
-        /* Image / demo slot */
-        .card-image {
-            width: 100%; aspect-ratio: 16/9;
-            position: relative; overflow: hidden;
-            background: #0d0b09;
-        }
-        .card-image img {
-            width: 100%; height: 100%; object-fit: cover;
-            display: block; transition: transform 0.4s;
-        }
-        .course-card:hover .card-image img { transform: scale(1.04); }
-
-        /* Placeholder art when no image is set */
-        .card-image-placeholder {
-            width: 100%; height: 100%;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 3.5rem;
-            position: absolute; inset: 0;
-        }
-        .placeholder-perspective {
-            background: linear-gradient(135deg, #1a2535 0%, #0d1b2a 100%);
-        }
-        .placeholder-lines {
-            background: linear-gradient(135deg, #1e1e1e 0%, #2a1f0e 100%);
-        }
-        .placeholder-strokes {
-            background: linear-gradient(135deg, #0e1a1a 0%, #0d2020 100%);
-        }
-
-        /* Perspective grid art */
-        .art-perspective {
-            position: absolute; inset: 0; overflow: hidden;
-        }
-        .art-perspective .grid-bg {
-            position: absolute; inset: 0;
-            background-image:
-                linear-gradient(rgba(124,167,220,0.07) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(124,167,220,0.07) 1px, transparent 1px);
-            background-size: 32px 32px;
-        }
-        .art-perspective .vp-line {
-            position: absolute; bottom: 0; left: 50%;
-            height: 100%; width: 1px;
-            background: linear-gradient(to top, rgba(124,167,220,0.5), transparent);
-            transform-origin: bottom center;
-        }
-        .art-perspective .horizon {
-            position: absolute; top: 42%; left: 0; right: 0;
-            height: 1px; background: rgba(124,167,220,0.4);
-        }
-        .art-perspective .vp-dot {
-            position: absolute; top: calc(42% - 5px); left: calc(50% - 5px);
-            width: 10px; height: 10px; border-radius: 50%;
-            background: var(--blue); box-shadow: 0 0 14px rgba(124,167,220,0.7);
-        }
-        .art-perspective .label {
-            position: absolute; bottom: 1.2rem; left: 50%;
-            transform: translateX(-50%);
-            font-family: 'Playfair Display', serif;
-            font-size: 1.2rem; color: rgba(255,255,255,0.12);
-            letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
-        }
-
-        /* Lines art */
-        .art-lines {
-            position: absolute; inset: 0;
-            display: flex; flex-direction: column;
-            align-items: center; justify-content: center; gap: 12px; padding: 1.5rem;
-        }
-        .art-lines .stroke { height: 2px; border-radius: 2px; }
-
-        /* Strokes art */
-        .art-strokes { position: absolute; inset: 0; }
-        .art-strokes .blob {
-            position: absolute; border-radius: 50%; opacity: 0.2;
-        }
-
-        /* Module badge */
-        .module-badge {
-            position: absolute; top: 12px; left: 12px;
-            background: rgba(20,15,14,0.85); backdrop-filter: blur(6px);
-            border: 1px solid rgba(124,167,220,0.25);
-            font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em;
-            color: var(--blue); padding: 0.25rem 0.7rem; border-radius: 100px;
-        }
-
-        /* Card body */
-        .card-body { padding: 1.6rem 1.8rem; flex: 1; display: flex; flex-direction: column; }
-        .card-body h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.35rem; color: #fff; margin-bottom: 0.5rem;
-        }
-        .card-body p {
-            font-size: 0.87rem; line-height: 1.7;
-            color: rgba(255,255,255,0.45); flex: 1; margin-bottom: 1.4rem;
-        }
-
-        /* Progress bar */
-        .progress-wrap { margin-bottom: 1.2rem; }
-        .progress-meta {
-            display: flex; justify-content: space-between; align-items: center;
-            font-size: 0.75rem; color: var(--muted); margin-bottom: 0.5rem;
-        }
-        .progress-meta .prog-pct { color: var(--blue); font-weight: 600; }
-        .progress-track {
-            height: 4px; background: rgba(255,255,255,0.06);
-            border-radius: 4px; overflow: hidden;
-        }
-        .progress-fill {
-            height: 100%; border-radius: 4px;
-            background: linear-gradient(90deg, var(--blue), var(--accent));
-            transition: width 0.6s ease;
-        }
-
-        /* Card CTA */
-        .card-cta {
-            display: inline-flex; align-items: center; gap: 0.5rem;
-            font-size: 0.85rem; font-weight: 600; color: var(--blue);
-            text-decoration: none; letter-spacing: 0.04em;
-            transition: gap 0.2s;
-            background: none; border: none; cursor: pointer; padding: 0;
-        }
-        .card-cta::after { content: '→'; }
-        .card-cta:hover { gap: 0.8rem; }
-
-        /* Status badge */
-        .status-badge {
-            font-size: 0.68rem; padding: 0.25rem 0.65rem; border-radius: 100px;
-            font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
-        }
-        .status-not-started { background: rgba(255,255,255,0.05); color: var(--muted); }
-        .status-in-progress { background: rgba(124,167,220,0.12); color: var(--blue); }
-        .status-completed   { background: rgba(76,175,130,0.12); color: var(--success); }
-
-        /* ── IMAGE UPLOAD HINT (dev only) ── */
-        .image-hint {
-            position: absolute; inset: 0;
-            display: flex; flex-direction: column;
-            align-items: center; justify-content: center;
-            gap: 0.5rem; z-index: 2;
-            pointer-events: none;
-        }
-        .image-hint span { font-size: 0.72rem; color: rgba(255,255,255,0.2); letter-spacing: 0.08em; }
-
-        /* ── LESSONS PREVIEW STRIP ── */
-        .lessons-strip {
-            background: var(--dark3);
-            border-top: 1px solid rgba(255,255,255,0.04);
-            padding: 0 1.8rem 1.6rem;
-        }
-        .lessons-toggle {
-            width: 100%; background: none; border: none; cursor: pointer;
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 1rem 0; color: rgba(255,255,255,0.35);
-            font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
-            font-family: 'DM Sans', sans-serif; transition: color 0.2s;
-        }
-        .lessons-toggle:hover { color: var(--blue); }
-        .lessons-toggle .chevron {
-            transition: transform 0.25s; display: inline-block; font-style: normal;
-        }
-        .lessons-toggle.open .chevron { transform: rotate(180deg); }
-        .lessons-list {
-            display: none; flex-direction: column; gap: 0.5rem; padding-top: 0.2rem;
-        }
-        .lessons-list.visible { display: flex; }
-        .lesson-item {
-            display: flex; align-items: center; gap: 0.8rem;
-            padding: 0.65rem 0.8rem; border-radius: 8px;
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.05);
-            text-decoration: none; color: rgba(255,255,255,0.6);
-            font-size: 0.84rem; transition: all 0.2s;
-        }
-        .lesson-item:hover {
-            background: rgba(124,167,220,0.07);
-            border-color: rgba(124,167,220,0.2); color: #fff;
-        }
-        .lesson-num {
-            width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
-            background: rgba(124,167,220,0.1); border: 1px solid rgba(124,167,220,0.2);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 0.7rem; color: var(--blue); font-weight: 600;
-        }
-        .lesson-done .lesson-num {
-            background: rgba(76,175,130,0.15); border-color: rgba(76,175,130,0.3);
-            color: var(--success);
-        }
-        .lesson-done .lesson-num::after { content: '✓'; }
-
-        /* ── MISSION STRIP ── */
-        .mission-strip {
-            background: #1E1A2E;
-            padding: 4rem 3rem; text-align: center;
-            border-top: 1px solid rgba(124,167,220,0.1);
-        }
-        .mission-strip blockquote {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(1.1rem, 2vw, 1.6rem);
-            font-style: italic; color: rgba(255,255,255,0.7);
-            max-width: 680px; margin: 0 auto 1rem; line-height: 1.7;
-        }
-        .mission-strip blockquote em { color: var(--blue); font-style: normal; }
-        .mission-strip cite {
-            font-size: 0.8rem; color: var(--muted);
-            letter-spacing: 0.1em; text-transform: uppercase;
-        }
-
-        /* ── FOOTER ── */
-        footer {
-            background: #0c0908; color: var(--muted); font-size: 0.82rem;
-            border-top: 1px solid rgba(255,255,255,0.05);
-            padding: 2rem 3rem; text-align: center;
-        }
-        footer a { color: var(--blue); text-decoration: none; }
+        footer { background: #0c0908; color: var(--muted); font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.05); padding: 2rem 3rem; text-align: center; }
 
         /* ── RESPONSIVE ── */
         @media (max-width: 768px) {
             nav { padding: 1rem 1.5rem; }
             .nav-links { gap: 1.2rem; }
             .nav-links a { font-size: 0.8rem; }
-            .dash-hero { padding: 3rem 1.5rem 2.5rem; }
-            .dash-hero-inner { flex-direction: column; align-items: flex-start; }
-            .courses-section { padding: 3rem 1.5rem 4rem; }
-            .course-grid { grid-template-columns: 1fr; }
+            .about-summary { flex-direction: column; }
         }
-
-        /* ── FADE-IN ANIMATION ── */
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-        .course-card {
-            animation: fadeUp 0.5s ease both;
-        }
-        .course-card:nth-child(1) { animation-delay: 0.05s; }
-        .course-card:nth-child(2) { animation-delay: 0.15s; }
-        .course-card:nth-child(3) { animation-delay: 0.25s; }
     </style>
 </head>
 <body>
 
-    <!-- NAV -->
+    <!-- NAV (matching about.html) -->
     <nav>
-        <a href="courseware.html" class="nav-logo">Courseverse</a>
+        <a href="courseware.html" class="nav-logo">Courseware</a>
         <ul class="nav-links">
-            <li><a href="courseware.html">Home</a></li>
-            <li><a href="courses.html" class="active">Courses</a></li>
+            <li><a href="courseware.html" class="active">Home</a></li>
+            <li><a href="courses.html">Courses</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="#contact">Contact</a></li>
-            <li id="user-menu">
-                <span id="user-greeting"></span>
-                <button id="logout-btn" class="logout-btn">Logout</button>
-            </li>
         </ul>
     </nav>
 
-    <!-- DASHBOARD HERO -->
-    <section class="dash-hero">
-        <div class="dash-hero-inner">
-            <div>
-                <div class="dash-tag">Your Dashboard</div>
-                <h1>Your <em>Learning</em> Journey</h1>
-                <p>Three foundational modules. Pick up where you left off, or start fresh.</p>
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-tag">Welcome to Courseware</div>
+            <h2>Master Your Craft.<br><em>One stroke at a time.</em></h2>
+            <p style="color: rgba(255,255,255,0.6); max-width: 560px; margin: 0 auto 2.5rem;">Your gateway to quality digital art education — foundational, focused, and completely free to start.</p>
+            <a class="btn" href="courses.html">Get Started</a>
+        </section>
+
+        <div class="divider"></div>
+
+        <section id="courses">
+            <div style="max-width:1100px;margin:0 auto 2.5rem;">
+                <h2 style="font-family: 'Playfair Display', serif; font-size: 2.4rem;">Featured Courses</h2>
+                <p style="color: var(--muted);">Three focused modules to build your artistic foundation.</p>
             </div>
-            <div class="dash-stats">
-                <div class="stat-pill">
-                    <div class="stat-num" id="stat-completed">0</div>
-                    <div class="stat-label">Completed</div>
-                </div>
-                <div class="stat-pill">
-                    <div class="stat-num" id="stat-inprogress">0</div>
-                    <div class="stat-label">In Progress</div>
-                </div>
-                <div class="stat-pill">
-                    <div class="stat-num">3</div>
-                    <div class="stat-label">Total Courses</div>
-                </div>
+            <div class="card-grid">
+                <a class="card-link" href="perspective.html" style="text-decoration: none;">
+                    <div class="card">
+                        <span style="font-size: 2rem; display: block; margin-bottom: 1rem;">📐</span>
+                        <h3 style="color: #fff; font-family: 'Playfair Display', serif;">Perspective</h3>
+                        <p style="font-size: 0.88rem; color: rgba(255,255,255,0.45);">Build depth and spatial drawing skills through vanishing points and horizon lines.</p>
+                    </div>
+                </a>
+                <a class="card-link" href="lines.html" style="text-decoration: none;">
+                    <div class="card">
+                        <span style="font-size: 2rem; display: block; margin-bottom: 1rem;">✏️</span>
+                        <h3 style="color: #fff; font-family: 'Playfair Display', serif;">Lines</h3>
+                        <p style="font-size: 0.88rem; color: rgba(255,255,255,0.45);">Practice control, direction, and form — the building blocks of confidence.</p>
+                    </div>
+                </a>
+                <a class="card-link" href="basic-strokes.html" style="text-decoration: none;">
+                    <div class="card">
+                        <span style="font-size: 2rem; display: block; margin-bottom: 1rem;">🖌️</span>
+                        <h3 style="color: #fff; font-family: 'Playfair Display', serif;">Basic Strokes</h3>
+                        <p style="font-size: 0.88rem; color: rgba(255,255,255,0.45);">Learn essential mark-making through hatching and blending.</p>
+                    </div>
+                </a>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <div class="divider"></div>
+        <div class="divider"></div>
 
-    <!-- COURSES -->
-    <div class="courses-section">
-        <h2 class="section-heading">Course Library</h2>
-        <p class="section-sub">Select a course to begin — each module builds on the last.</p>
-
-        <div class="course-grid">
-
-            <!-- ── CARD 1: PERSPECTIVE ── -->
-            <div class="course-card">
-                <div class="card-image placeholder-perspective">
-                    <!-- Generative perspective art -->
-                    <div class="art-perspective">
-                        <div class="grid-bg"></div>
-                        <div class="vp-line" style="transform:rotate(-30deg)"></div>
-                        <div class="vp-line" style="transform:rotate(-15deg)"></div>
-                        <div class="vp-line" style="transform:rotate(0deg)"></div>
-                        <div class="vp-line" style="transform:rotate(15deg)"></div>
-                        <div class="vp-line" style="transform:rotate(30deg)"></div>
-                        <div class="horizon"></div>
-                        <div class="vp-dot"></div>
-                        <div class="label">Perspective</div>
-                    </div>
-                    <!-- Swap art for a real image by adding: <img src="your-image.jpg" alt="Perspective demo"> -->
-                    <div class="module-badge">Module 01</div>
-                </div>
-                <div class="card-body">
-                    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.6rem;">
-                        <h3>Perspective</h3>
-                        <span class="status-badge status-not-started" id="status-perspective">Not Started</span>
-                    </div>
-                    <p>Master one-point and two-point perspective, horizon lines, and vanishing points — the spatial foundation every digital artist needs.</p>
-                    <div class="progress-wrap">
-                        <div class="progress-meta">
-                            <span>Progress</span>
-                            <span class="prog-pct" id="pct-perspective">0%</span>
-                        </div>
-                        <div class="progress-track">
-                            <div class="progress-fill" id="bar-perspective" style="width:0%"></div>
-                        </div>
-                    </div>
-                    <a href="perspective.html" class="card-cta">Start Course</a>
-                </div>
-                <div class="lessons-strip">
-                    <button class="lessons-toggle" onclick="toggleLessons(this)">
-                        Lessons <i class="chevron">▾</i>
-                    </button>
-                    <div class="lessons-list">
-                        <a href="perspective.html#l1" class="lesson-item">
-                            <div class="lesson-num">1</div>
-                            What is Perspective?
-                        </a>
-                        <a href="perspective.html#l2" class="lesson-item">
-                            <div class="lesson-num">2</div>
-                            Horizon Lines & Eye Level
-                        </a>
-                        <a href="perspective.html#l3" class="lesson-item">
-                            <div class="lesson-num">3</div>
-                            One-Point Perspective
-                        </a>
-                        <a href="perspective.html#l4" class="lesson-item">
-                            <div class="lesson-num">4</div>
-                            Two-Point Perspective
-                        </a>
-                        <a href="perspective.html#l5" class="lesson-item">
-                            <div class="lesson-num">5</div>
-                            Drawing Objects in Space
-                        </a>
-                    </div>
-                </div>
+        <section id="about" class="about-summary">
+            <div class="about-summary-text">
+                <div style="font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue); margin-bottom: 0.8rem;">About Courseware</div>
+                <h2 style="font-family: 'Playfair Display', serif; font-size: 2.2rem; color: #fff; margin-bottom: 1rem;">Built for beginners.</h2>
+                <p style="font-size: 0.95rem; line-height: 1.85; color: rgba(255,255,255,0.55);">Clear, honest tutorials designed to help aspiring artists build a strong foundation.</p>
+                <a href="about.html" style="color: var(--blue); font-weight: 600; text-decoration: none;">Read our full story →</a>
             </div>
-
-            <!-- ── CARD 2: LINES ── -->
-            <div class="course-card">
-                <div class="card-image placeholder-lines">
-                    <!-- Generative lines art -->
-                    <div class="art-lines">
-                        <div class="stroke" style="width:80%;background:rgba(196,168,130,0.4);height:3px;"></div>
-                        <div class="stroke" style="width:60%;background:rgba(124,167,220,0.5);height:2px;"></div>
-                        <div class="stroke" style="width:90%;background:rgba(196,168,130,0.25);height:1px;"></div>
-                        <div class="stroke" style="width:50%;background:rgba(255,255,255,0.15);height:4px;"></div>
-                        <div class="stroke" style="width:75%;background:rgba(124,167,220,0.35);height:2px;"></div>
-                        <div class="stroke" style="width:85%;background:rgba(196,168,130,0.3);height:1px;"></div>
-                        <div class="stroke" style="width:65%;background:rgba(124,167,220,0.4);height:3px;"></div>
-                        <div class="stroke" style="width:40%;background:rgba(255,255,255,0.1);height:1px;"></div>
-                    </div>
-                    <!-- Swap art for a real image by adding: <img src="your-image.jpg" alt="Lines demo"> -->
-                    <div class="module-badge">Module 02</div>
-                </div>
-                <div class="card-body">
-                    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.6rem;">
-                        <h3>Lines</h3>
-                        <span class="status-badge status-not-started" id="status-lines">Not Started</span>
-                    </div>
-                    <p>Build confidence through gesture lines, contour lines, and pressure control. Learn the ghosting method for clean, deliberate strokes.</p>
-                    <div class="progress-wrap">
-                        <div class="progress-meta">
-                            <span>Progress</span>
-                            <span class="prog-pct" id="pct-lines">0%</span>
-                        </div>
-                        <div class="progress-track">
-                            <div class="progress-fill" id="bar-lines" style="width:0%"></div>
-                        </div>
-                    </div>
-                    <a href="lines.html" class="card-cta">Start Course</a>
-                </div>
-                <div class="lessons-strip">
-                    <button class="lessons-toggle" onclick="toggleLessons(this)">
-                        Lessons <i class="chevron">▾</i>
-                    </button>
-                    <div class="lessons-list">
-                        <a href="lines.html#l1" class="lesson-item">
-                            <div class="lesson-num">1</div>
-                            Types of Lines
-                        </a>
-                        <a href="lines.html#l2" class="lesson-item">
-                            <div class="lesson-num">2</div>
-                            Gesture & Contour Lines
-                        </a>
-                        <a href="lines.html#l3" class="lesson-item">
-                            <div class="lesson-num">3</div>
-                            Pressure & Stylus Control
-                        </a>
-                        <a href="lines.html#l4" class="lesson-item">
-                            <div class="lesson-num">4</div>
-                            The Ghosting Method
-                        </a>
-                        <a href="lines.html#l5" class="lesson-item">
-                            <div class="lesson-num">5</div>
-                            Line Weight & Rhythm
-                        </a>
-                    </div>
-                </div>
+            <div class="about-summary-cards">
+                <a class="mini-card" href="perspective.html">
+                    <div style="width: 44px; height: 44px; background: rgba(124,167,220,0.1); display: flex; align-items: center; justify-content: center; border-radius: 10px;">📐</div>
+                    <div><h4 style="color: #fff; margin: 0;">Perspective</h4><p style="font-size: 0.8rem; color: rgba(255,255,255,0.38);">Depth and spatial reasoning.</p></div>
+                </a>
+                <a class="mini-card" href="lines.html">
+                    <div style="width: 44px; height: 44px; background: rgba(124,167,220,0.1); display: flex; align-items: center; justify-content: center; border-radius: 10px;">✏️</div>
+                    <div><h4 style="color: #fff; margin: 0;">Lines</h4><p style="font-size: 0.8rem; color: rgba(255,255,255,0.38);">Stroke confidence.</p></div>
+                </a>
             </div>
+        </section>
+    </main>
 
-            <!-- ── CARD 3: BASIC STROKES ── -->
-            <div class="course-card">
-                <div class="card-image placeholder-strokes">
-                    <!-- Generative strokes art -->
-                    <div class="art-strokes">
-                        <div class="blob" style="width:180px;height:70px;background:#7CA7DC;top:18%;left:8%;transform:rotate(-10deg);border-radius:40%;"></div>
-                        <div class="blob" style="width:140px;height:55px;background:#C4A882;top:48%;left:28%;transform:rotate(8deg);border-radius:50%;"></div>
-                        <div class="blob" style="width:200px;height:65px;background:#7CA7DC;top:62%;left:4%;transform:rotate(-5deg);border-radius:38%;"></div>
-                        <div class="blob" style="width:120px;height:45px;background:#fff;top:32%;left:52%;transform:rotate(14deg);border-radius:45%;"></div>
-                        <div class="blob" style="width:160px;height:60px;background:#C4A882;top:72%;left:42%;transform:rotate(-9deg);border-radius:42%;"></div>
-                    </div>
-                    <!-- Swap art for a real image by adding: <img src="your-image.jpg" alt="Basic Strokes demo"> -->
-                    <div class="module-badge">Module 03</div>
-                </div>
-                <div class="card-body">
-                    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.6rem;">
-                        <h3>Basic Strokes</h3>
-                        <span class="status-badge status-not-started" id="status-strokes">Not Started</span>
-                    </div>
-                    <p>Practice hatching, cross-hatching, stippling, and blending. Build a mark-making vocabulary that gives your illustrations texture and tone.</p>
-                    <div class="progress-wrap">
-                        <div class="progress-meta">
-                            <span>Progress</span>
-                            <span class="prog-pct" id="pct-strokes">0%</span>
-                        </div>
-                        <div class="progress-track">
-                            <div class="progress-fill" id="bar-strokes" style="width:0%"></div>
-                        </div>
-                    </div>
-                    <a href="basic-strokes.html" class="card-cta">Start Course</a>
-                </div>
-                <div class="lessons-strip">
-                    <button class="lessons-toggle" onclick="toggleLessons(this)">
-                        Lessons <i class="chevron">▾</i>
-                    </button>
-                    <div class="lessons-list">
-                        <a href="basic-strokes.html#l1" class="lesson-item">
-                            <div class="lesson-num">1</div>
-                            Introduction to Mark-Making
-                        </a>
-                        <a href="basic-strokes.html#l2" class="lesson-item">
-                            <div class="lesson-num">2</div>
-                            Hatching
-                        </a>
-                        <a href="basic-strokes.html#l3" class="lesson-item">
-                            <div class="lesson-num">3</div>
-                            Cross-Hatching
-                        </a>
-                        <a href="basic-strokes.html#l4" class="lesson-item">
-                            <div class="lesson-num">4</div>
-                            Stippling
-                        </a>
-                        <a href="basic-strokes.html#l5" class="lesson-item">
-                            <div class="lesson-num">5</div>
-                            Blending & Curved Strokes
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-
-    <div class="divider"></div>
-
-    <!-- MISSION -->
-    <div class="mission-strip">
-        <blockquote>
-            "We believe every aspiring artist deserves access to <em>clear, structured, and honest</em>
-            foundational art education — regardless of background or budget."
-        </blockquote>
-        <cite>— The Courseverse Team</cite>
-    </div>
-
-    <!-- FOOTER -->
-    <footer id="contact">
-        <p>© 2026 Courseverse. All rights reserved. · <a href="about.html">About</a> · Contact: info@courseverse.com</p>
+    <footer>
+        <p>© 2026 Courseware. All rights reserved.</p>
     </footer>
 
-    <!-- Cookie Banner -->
+    <!-- Cookie Consent Banner -->
     <div id="cookie-banner">
         <div>
-            <p>Cookies &amp; Privacy</p>
+            <p>Cookies & Privacy</p>
             <p>This website uses cookies to ensure you get the best experience. <a href="about.html">Learn more</a></p>
         </div>
         <div>
@@ -657,15 +179,6 @@
     </div>
 
     <script src="cookieBanner.js"></script>
-
-    <script>
-        function toggleLessons(btn) {
-            btn.classList.toggle('open');
-            const list = btn.nextElementSibling;
-            list.classList.toggle('visible');
-        }
-    </script>
-
     <script type="module" src="script.js"></script>
 </body>
 </html>
