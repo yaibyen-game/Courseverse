@@ -1,7 +1,7 @@
-# Courseverse Authentication System (2026)
+# Courseware Authentication System (2026)
 
 ## Overview
-A modern, secure login/register system with proper 2026 security standards. Users must authenticate to access courses.
+A modern, secure login/register system for Courseware with proper 2026 security standards. Users must authenticate to access courses.
 
 ## Features
 

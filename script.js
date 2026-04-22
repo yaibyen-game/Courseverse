@@ -10,147 +10,44 @@ import { doc, setDoc, getDoc, updateDoc } from "https://www.gstatic.com/firebase
 let currentUser = null;
 
 // ─────── Storage & Configuration ─────────────────────────────────
-const AUTH_CONFIG = {
-    guestKey: 'courseverse_guest',
-    storageKey: 'courseverse_users',
-    sessionKey: 'courseverse_session',
-    rememberMeKey: 'courseverse_remember',
-    cookieName: 'courseverse_auth_token',
-    cookieExpire: 30
-};
+const GUEST_KEY = 'courseware_guest';
 
 // ─────── Utility Functions ──────────────────────────────────────
-
-// Secure password hashing using SHA-256
-function hashPassword(password, salt = null) {
-    if (!salt) {
-        salt = CryptoJS.lib.WordArray.random(128 / 8).toString();
-    }
-    const hash = CryptoJS.SHA256(salt + password).toString();
-    return `${salt}:${hash}`;
-}
-
-// Verify password
-function verifyPassword(plainPassword, hashedPassword) {
-    const [salt, hash] = hashedPassword.split(':');
-    const testHash = CryptoJS.SHA256(salt + plainPassword).toString();
-    return testHash === hash;
-}
-
-// Generate secure token
-function generateToken() {
-    return CryptoJS.lib.WordArray.random(256 / 8).toString();
-}
-
-// ─────── User Database Management ──────────────────────────────
-
-// Get all users from localStorage
-function getAllUsers() {
-    const usersJSON = localStorage.getItem(AUTH_CONFIG.storageKey);
-    return usersJSON ? JSON.parse(usersJSON) : {};
-}
-
-// Save users to localStorage
-function saveUsers(users) {
-    localStorage.setItem(AUTH_CONFIG.storageKey, JSON.stringify(users));
-}
-
-// Register new user
-function registerUser(fullName, email, password) {
-    const users = getAllUsers();
-    
-    // Check if user already exists
-    if (users[email]) {
-        return { success: false, message: 'Email already registered. Try logging in.' };
-    }
-    
-    // Validate email format
-    if (!isValidEmail(email)) {
-        return { success: false, message: 'Invalid email format.' };
-    }
-    
-    // Validate password strength
-    if (password.length < 8) {
-        return { success: false, message: 'Password must be at least 8 characters.' };
-    }
-    
-    // Create user record
-    users[email] = {
-        fullName,
-        email,
-        passwordHash: hashPassword(password),
-        createdAt: new Date().toISOString(),
-        lastLogin: null
-    };
-    
-    saveUsers(users);
-    return { success: true, message: 'Registration successful! Please log in.' };
-}
-
-// Validate email format
 function isValidEmail(email) {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email);
 }
 
-// ─────── Session Management ──────────────────────────────────
+// Register new user using Firebase
+async function registerUser(fullName, email, password) {
+    if (!isValidEmail(email)) return { success: false, message: 'Invalid email format.' };
+    if (password.length < 8) return { success: false, message: 'Password must be at least 8 characters.' };
 
-// Create session
-function createSession(email, rememberMe = false) {
-    const user = getAllUsers()[email];
-    if (!user) return null;
-    
-    const token = generateToken();
-    const session = {
-        token,
-        email,
-        fullName: user.fullName,
-        loginTime: new Date().toISOString()
-    };
-    
-    // Save to sessionStorage (clears on browser close)
-    sessionStorage.setItem(AUTH_CONFIG.sessionKey, JSON.stringify(session));
-    
-    // If remember me, save as cookie and also to localStorage for long-term
-    if (rememberMe) {
-        setCookie(AUTH_CONFIG.cookieName, token, AUTH_CONFIG.cookieExpire);
-        localStorage.setItem(AUTH_CONFIG.rememberMeKey, JSON.stringify(session));
+    try {
+        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+        const user = userCredential.user;
+        await setDoc(doc(db, "users", user.uid), {
+            fullName,
+            email,
+            createdAt: new Date().toISOString(),
+            progress: {}
+        });
+        return { success: true, message: 'Registration successful!' };
+    } catch (error) {
+        return { success: false, message: error.message };
     }
-    
-    // Update last login
-    user.lastLogin = new Date().toISOString();
-    const users = getAllUsers();
-    users[email] = user;
-    saveUsers(users);
-    
-    return session;
-}
-
-// Get current session
-function getCurrentSession() {
-    // Check sessionStorage first
-    let sessionJSON = sessionStorage.getItem(AUTH_CONFIG.sessionKey);
-    if (sessionJSON) return JSON.parse(sessionJSON);
-    
-    // Check for remember me
-    const rememberMeJSON = localStorage.getItem(AUTH_CONFIG.rememberMeKey);
-    if (rememberMeJSON && getCookie(AUTH_CONFIG.cookieName)) {
-        return JSON.parse(rememberMeJSON);
-    }
-    
-    return null;
 }
 
 // Guest Access
 function enterAsGuest() {
-    sessionStorage.setItem(AUTH_CONFIG.guestKey, 'true');
+    sessionStorage.setItem(GUEST_KEY, 'true');
     updateUIAfterAuth();
 }
 
 // Logout
 async function logout() {
     await signOut(auth);
-    sessionStorage.removeItem(AUTH_CONFIG.guestKey);
+    sessionStorage.removeItem(GUEST_KEY);
     window.location.href = 'index.html';
 }
 
@@ -173,7 +70,7 @@ async function updateUIAfterAuth() {
     const authModal = document.getElementById('auth-modal');
     const userMenu = document.getElementById('user-menu');
     const userGreeting = document.getElementById('user-greeting');
-    const guestMode = sessionStorage.getItem(AUTH_CONFIG.guestKey) === 'true';
+    const guestMode = sessionStorage.getItem(GUEST_KEY) === 'true';
     const pageFile = window.location.pathname.split('/').pop().split('?')[0];
     const isWelcomePage = !pageFile || pageFile === 'index.html' || pageFile === 'welcome.html';
     const isPublicPage = isWelcomePage || pageFile === 'about.html';
@@ -181,7 +78,7 @@ async function updateUIAfterAuth() {
     if (currentUser || guestMode) {
         // If user is logged in but on landing page, redirect to the dashboard/home
         if (isWelcomePage) {
-            window.location.href = 'courseverseHTML.html';
+            window.location.href = 'courseware.html';
             return;
         }
 
@@ -213,7 +110,7 @@ async function updateUIAfterAuth() {
 
 // Block course access
 function blockCourseAccess() {
-    const courseLinks = document.querySelectorAll('a[href="courses.html"], a[href*=".html"]:not([href="courseverseHTML.html"])');
+    const courseLinks = document.querySelectorAll('a[href="courses.html"], a[href*=".html"]:not([href="courseware.html"])');
     courseLinks.forEach(link => {
         if (link.href.includes('perspective') || link.href.includes('lines') || link.href.includes('basic-strokes')) {
             link.addEventListener('click', (e) => {
@@ -229,7 +126,7 @@ function blockCourseAccess() {
     const coursePages = ['perspective.html', 'lines.html', 'basic-strokes.html', 'dashboard.html', 'courses.html'];
     
     if (coursePages.includes(pageFile) && pageFile !== "") {
-        const guestMode = sessionStorage.getItem(AUTH_CONFIG.guestKey) === 'true';
+        const guestMode = sessionStorage.getItem(GUEST_KEY) === 'true';
         if (!currentUser && !guestMode) {
             window.location.href = 'index.html';
         }
@@ -238,7 +135,7 @@ function blockCourseAccess() {
 
 // Allow course access
 function allowCourseAccess() {
-    const courseLinks = document.querySelectorAll('a[href="courses.html"], a[href*=".html"]:not([href="courseverseHTML.html"])');
+    const courseLinks = document.querySelectorAll('a[href="courses.html"], a[href*=".html"]:not([href="courseware.html"])');
     courseLinks.forEach(link => {
         // Remove the click handler by using a new clone
         const newLink = link.cloneNode(true);

@@ -7,27 +7,6 @@
     <title>Basic Strokes | Courseverse</title>
     <script src="https://cdn.jsdelivr.net/npm/crypto-js@4.1.0/crypto-js.min.js"></script>
     <link rel="stylesheet" href="styles.css">
-    <script>
-        // Protect page - check auth immediately
-        (function() {
-            function getCookie(name) {
-                for (let c of document.cookie.split(";")) {
-                    const [k, v] = c.trim().split("=");
-                    if (k === name) return v;
-                }
-                return null;
-            }
-            
-            const session = sessionStorage.getItem('courseverse_session');
-            const rememberMe = localStorage.getItem('courseverse_remember');
-            const authCookie = getCookie('courseverse_auth_token');
-            
-            if (!session && !(rememberMe && authCookie)) {
-                // Not authenticated, redirect to home
-                window.location.href = 'courseverseHTML.html';
-            }
-        })();
-    </script>
 </head>
 <body>
     <!-- Login/Register Modal -->
@@ -87,10 +66,10 @@
             <h1>Courseverse</h1>
             <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">☰</button>
             <ul id="nav-menu">
-                <li><a href="courseverseHTML.html">Home</a></li>
+                <li><a href="courseware.html">Home</a></li>
                 <li><a href="courses.html">Courses</a></li>
-                <li><a href="courseverseHTML.html#about">About</a></li>
-                <li><a href="courseverseHTML.html#contact">Contact</a></li>
+                <li><a href="courseware.html#about">About</a></li>
+                <li><a href="courseware.html#contact">Contact</a></li>
                 <li id="user-menu" style="display: none;">
                     <span id="user-greeting"></span>
                     <button id="logout-btn" class="logout-btn">Logout</button>

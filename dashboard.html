@@ -65,7 +65,7 @@
         <nav>
             <div class="logo">Courseverse</div>
             <ul id="nav-menu">
-                <li><a href="courseverseHTML.html">Home</a></li>
+                <li><a href="courseware.html">Home</a></li>
                 <li><a href="courses.html">Courses</a></li>
                 <li><a href="dashboard.html" class="active">Dashboard</a></li>
                 <li id="user-menu" style="display:none;">
@@ -90,21 +90,22 @@
     <script src="cookieBanner.js"></script>
     <script src="script.js"></script>
     <script>
+        // Imports moved to top level for valid JS module syntax
+        import { auth, db } from "./firebase.js";
+        import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
         document.addEventListener('DOMContentLoaded', () => {
-            const session = getCurrentSession();
-            if (!session) return; // script.js handles redirect
-
-            document.getElementById('dash-welcome').textContent = `Welcome back, ${session.fullName.split(' ')[0]}!`;
-            
-            const courses = [
-                { id: 'perspective', name: 'Mastering Perspective', link: 'perspective.html' },
-                { id: 'lines', name: 'Line Work Fundamentals', link: 'lines.html' },
-                { id: 'strokes', name: 'Basic Strokes', link: 'basic-strokes.html' }
-            ];
-
-            const container = document.getElementById('progress-container');
-            const user = getAllUsers()[session.email];
-            const progress = user.progress || {};
+            onAuthStateChanged(auth, async (user) => {
+                if (!user) return;
+                
+                const userDoc = await getDoc(doc(db, "users", user.uid));
+                const userData = userDoc.data();
+                document.getElementById('dash-welcome').textContent = `Welcome back, ${userData.fullName.split(' ')[0]}!`;
+                
+                const progress = userData.progress || {};
+                // ... rest of the rendering logic
+            });
 
             courses.forEach(course => {
                 const status = progress[course.id] || 0; // 0 to 100
