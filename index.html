@@ -5,108 +5,579 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Welcome to Courseverse - Master Your Craft">
     <title>Welcome | Courseverse</title>
-    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/crypto-js@4.1.0/crypto-js.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ── RESET ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        /* ── VARIABLES ── */
+        :root {
+            --dark:     #140F0E;
+            --blue:     #7CA7DC;
+            --blue-dim: rgba(124,167,220,0.12);
+            --accent:   #C4A882;
+            --white:    #F5F2EE;
+            --muted:    rgba(255,255,255,0.45);
+        }
+
+        /* ── BASE ── */
+        html, body {
+            height: 100%;
+            overflow: hidden;
+            background: var(--dark);
+            font-family: 'DM Sans', sans-serif;
+            color: #fff;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ══════════════════════════════
+           LAYOUT
+        ══════════════════════════════ */
+        .landing-page {
+            display: flex;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ══════════════════════════════
+           LEFT PANEL — 55%
+        ══════════════════════════════ */
+        .landing-left {
+            flex: 0 0 55%;
+            background: var(--dark);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem 5rem;
+            overflow: hidden;
+        }
+
+        /* Radial atmospheric glow */
+        .landing-left::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 20% 10%, rgba(124,167,220,0.11) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 40% at 80% 80%, rgba(196,168,130,0.08) 0%, transparent 55%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Top gradient rule */
+        .landing-left::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--blue), var(--accent), transparent);
+            z-index: 3;
+        }
+
+        /* Dot grid */
+        .grid-bg {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(124,167,220,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(124,167,220,0.05) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Soft glowing orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .orb-1 {
+            width: 300px; height: 300px;
+            background: var(--blue);
+            top: -100px; left: -80px;
+            opacity: 0.18;
+        }
+        .orb-2 {
+            width: 220px; height: 220px;
+            background: var(--accent);
+            bottom: 20px; right: 40px;
+            opacity: 0.12;
+        }
+
+        /* Twinkling stars */
+        .stars {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite alternate;
+        }
+        @keyframes twinkle {
+            from { opacity: 0.15; }
+            to   { opacity: 0.85; }
+        }
+
+        /* All actual content sits above decorations */
+        .left-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Brand row */
+        .brand-lockup {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.35rem;
+        }
+        .brand-mark {
+            width: 44px; height: 44px;
+            border-radius: 10px;
+            background: var(--blue-dim);
+            border: 1px solid rgba(124,167,220,0.3);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--blue);
+            letter-spacing: -0.01em;
+        }
+
+        .slogan {
+            font-size: 0.75rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.3);
+            margin-bottom: 2.8rem;
+        }
+
+        /* Short colored rule */
+        .rule {
+            width: 48px; height: 2px;
+            background: linear-gradient(90deg, var(--blue), var(--accent));
+            border-radius: 2px;
+            margin-bottom: 1.6rem;
+        }
+
+        .about-eyebrow {
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--blue);
+            margin-bottom: 0.55rem;
+        }
+
+        .about-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.7rem, 2.4vw, 2.5rem);
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.2;
+            margin-bottom: 1.4rem;
+        }
+        .about-heading em {
+            font-style: italic;
+            color: var(--blue);
+        }
+
+        .about-body {
+            font-size: 0.9rem;
+            line-height: 1.9;
+            color: rgba(255,255,255,0.52);
+            max-width: 460px;
+            margin-bottom: 0.85rem;
+        }
+        .about-body strong {
+            color: rgba(255,255,255,0.78);
+            font-weight: 500;
+        }
+
+        /* Feature pills */
+        .features {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        .feature-pill {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.4rem 0.85rem;
+            background: rgba(124,167,220,0.08);
+            border: 1px solid rgba(124,167,220,0.2);
+            border-radius: 100px;
+            font-size: 0.76rem;
+            color: rgba(255,255,255,0.58);
+        }
+        .pill-dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--blue);
+            flex-shrink: 0;
+        }
+
+        /* Bottom copyright */
+        .left-footer {
+            position: absolute;
+            bottom: 1.8rem; left: 5rem;
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.18);
+            letter-spacing: 0.06em;
+            z-index: 2;
+        }
+
+        /* ══════════════════════════════
+           RIGHT PANEL — 45%
+        ══════════════════════════════ */
+        .landing-right {
+            flex: 0 0 45%;
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2.5rem 3rem;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        /* Top stripe */
+        .landing-right::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--blue), var(--accent));
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 360px;
+        }
+
+        /* Greeting */
+        .auth-greeting { margin-bottom: 1.8rem; }
+        .auth-greeting h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            line-height: 1.1;
+            margin-bottom: 0.25rem;
+        }
+        .auth-greeting p {
+            font-size: 0.87rem;
+            color: #999;
+        }
+
+        /* Pill tabs */
+        .auth-tabs {
+            display: flex;
+            background: #e8e4de;
+            border-radius: 10px;
+            padding: 4px;
+            margin-bottom: 1.8rem;
+        }
+        .auth-tab-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 0.6rem 0;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #999;
+            cursor: pointer;
+            border-radius: 7px;
+            transition: all 0.2s;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .auth-tab-btn.active {
+            background: #fff;
+            color: #1a1a2e;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Forms */
+        .auth-form { display: none; }
+        .auth-form.active {
+            display: block;
+            animation: fadeUp 0.25s ease;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group { margin-bottom: 1rem; }
+        .form-group label {
+            display: block;
+            font-size: 0.74rem;
+            font-weight: 500;
+            color: #888;
+            margin-bottom: 0.35rem;
+            letter-spacing: 0.03em;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 0.72rem 0.95rem;
+            border: 1.5px solid #ddd;
+            border-radius: 9px;
+            font-size: 0.92rem;
+            color: #333;
+            background: #fff;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .form-group input:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(124,167,220,0.15);
+        }
+
+        .forgot-link {
+            display: block;
+            text-align: right;
+            font-size: 0.74rem;
+            color: var(--blue);
+            text-decoration: none;
+            margin: -0.3rem 0 1rem;
+            transition: opacity 0.2s;
+        }
+        .forgot-link:hover { opacity: 0.7; }
+
+        .auth-btn {
+            width: 100%;
+            padding: 0.82rem;
+            background: #1a1a2e;
+            color: #fff;
+            border: none;
+            border-radius: 9px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+            font-family: 'DM Sans', sans-serif;
+            letter-spacing: 0.02em;
+        }
+        .auth-btn:hover {
+            background: var(--blue);
+            transform: translateY(-1px);
+        }
+
+        .auth-message {
+            font-size: 0.8rem;
+            color: #e74c3c;
+            min-height: 1rem;
+            margin: 0.5rem 0 0;
+            text-align: center;
+        }
+
+        .guest-link {
+            display: block;
+            text-align: center;
+            margin-top: 1.2rem;
+            font-size: 0.82rem;
+            color: #aaa;
+            background: none;
+            border: none;
+            cursor: pointer;
+            text-decoration: underline;
+            font-family: 'DM Sans', sans-serif;
+            transition: color 0.2s;
+        }
+        .guest-link:hover { color: #666; }
+
+        /* Success state */
+        #register-success { text-align: center; padding: 1rem 0; }
+        #register-success h2 {
+            font-family: 'Playfair Display', serif;
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+        }
+        #register-success p {
+            color: #777;
+            font-size: 0.88rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ══════════════════════════════
+           RESPONSIVE
+        ══════════════════════════════ */
+        @media (max-width: 900px) {
+            .landing-left  { flex: 0 0 50%; padding: 3rem; }
+            .landing-right { flex: 0 0 50%; padding: 2rem; }
+            .left-footer   { left: 3rem; }
+        }
+        @media (max-width: 660px) {
+            html, body { overflow: auto; }
+            .landing-page  { flex-direction: column; height: auto; }
+            .landing-left  { flex: none; padding: 3rem 1.8rem 2.5rem; min-height: 55vh; }
+            .landing-right { flex: none; padding: 2.5rem 1.5rem 3rem; }
+            .left-footer   { display: none; }
+        }
+    </style>
 </head>
 <body>
-    <div id="greet-screen" class="landing-page">
-        <style>
-            *, *::before, *::after { box-sizing: border-box; }
-            body, html { margin: 0; padding: 0; height: 100%; background-color: #140F0E; font-family: 'cormorantgaramond-light', serif; }
-            .landing-page { display: flex; width: 100%; height: 100vh; overflow: hidden; }
-            .landing-left { flex: 1; background-color: #140F0E; display: flex; flex-direction: column; justify-content: center; padding: 4rem; color: #FFFFFF; }
-            .landing-left h1 { color: #7CA7DC; font-size: 4rem; margin-bottom: 0.5rem; }
-            .landing-left .slogan { color: #7CA7DC; font-size: 1.5rem; margin-bottom: 3rem; font-style: italic; }
-            .about-section h2 { color: #7CA7DC; font-size: 1.2rem; letter-spacing: 2px; margin-bottom: 1rem; }
-            .about-section p { font-size: 1rem; line-height: 1.8; color: rgba(255, 255, 255, 0.8); max-width: 500px; }
-            .landing-right { flex: 1; background-color: #F5F5F5; display: flex; justify-content: center; align-items: center; padding: 2rem; }
-            .auth-container { width: 100%; max-width: 400px; background: #FFFFFF; padding: 3rem; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
-            .auth-tabs { display: flex; gap: 2rem; margin-bottom: 2rem; border-bottom: 1px solid #EEE; }
-            .auth-tab-btn { background: none; border: none; padding-bottom: 1rem; cursor: pointer; font-size: 1rem; color: #999; position: relative; }
-            .auth-tab-btn.active { color: #140F0E; font-weight: bold; }
-            .auth-tab-btn.active::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 100%; height: 2px; background: #140F0E; }
-            .auth-form { display: none; }
-            .auth-form.active { display: block; }
-            .form-group { margin-bottom: 1.2rem; }
-            .form-group label { display: block; font-size: 0.85rem; color: #666; margin-bottom: 0.5rem; }
-            .form-group input { width: 100%; padding: 0.8rem; border: 1px solid #DDD; border-radius: 6px; font-size: 1rem; outline: none; transition: border-color 0.2s; }
-            .form-group input:focus { border-color: #7CA7DC; }
-            .auth-btn { width: 100%; padding: 1rem; background: #140F0E; color: #FFF; border: none; border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
-            .auth-btn:hover { background: #333; }
-            .auth-message { font-size: 0.85rem; color: #e74c3c; margin-top: 1rem; text-align: center; }
-            .guest-link { display: block; text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: #888; background: none; border: none; cursor: pointer; text-decoration: underline; }
-            @media (max-width: 768px) { .landing-page { flex-direction: column; height: auto; } .landing-left { padding: 2rem; } .landing-left h1 { font-size: 2.5rem; } }
-        </style>
 
-        <div class="landing-left">
-            <h1>Courseverse</h1>
-            <p class="slogan">we provide art tips for you</p>
-            
-            <div class="about-section">
-                <h2>ABOUT</h2>
-                <h3>why create this courseware?</h3>
-                <p>The digital art courseware is designed to assist beginner artists in creating digital illustrations rooted in fundamental art concepts.</p>
-                <p>We are here to create a courseware that has some basic introduction to arts and some fundamentals needed when accomplishing such tasks. 
-                   Such as your urges and desire to draw, we are here to help and provide one for you. No hidden fees, just some basic tutorials, some in one.</p>
+<div id="greet-screen" class="landing-page">
+
+    <!-- ══ LEFT ══ -->
+    <div class="landing-left">
+
+        <!-- Decorative layers -->
+        <div class="grid-bg"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="stars" aria-hidden="true">
+            <div class="star" style="width:3px;height:3px;top:8%;left:22%;animation-delay:0s"></div>
+            <div class="star" style="width:2px;height:2px;top:18%;left:65%;animation-delay:0.6s"></div>
+            <div class="star" style="width:4px;height:4px;top:32%;left:78%;animation-delay:1.1s"></div>
+            <div class="star" style="width:2px;height:2px;top:55%;left:12%;animation-delay:0.3s"></div>
+            <div class="star" style="width:3px;height:3px;top:70%;left:55%;animation-delay:1.5s"></div>
+            <div class="star" style="width:2px;height:2px;top:85%;left:30%;animation-delay:0.8s"></div>
+            <div class="star" style="width:3px;height:3px;top:14%;left:42%;animation-delay:2s"></div>
+            <div class="star" style="width:2px;height:2px;top:42%;left:88%;animation-delay:0.4s"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="left-content">
+            <div class="brand-lockup">
+                <div class="brand-mark">🎨</div>
+                <span class="brand-name">Courseverse</span>
+            </div>
+            <p class="slogan">We provide art tips for you</p>
+
+            <div class="rule"></div>
+
+            <p class="about-eyebrow">About this courseware</p>
+            <h2 class="about-heading">Why did we<br>create <em>this?</em></h2>
+
+            <p class="about-body">
+                The digital art courseware is designed to assist beginner artists in creating digital
+                illustrations rooted in fundamental art concepts — giving you the foundation every
+                artist needs before anything else.
+            </p>
+            <p class="about-body">
+                Such as your urges and desire to draw, we are here to help and provide one for you.
+                <strong>No hidden fees.</strong> Just honest, focused tutorials — all in one place.
+            </p>
+
+            <div class="features">
+                <div class="feature-pill"><span class="pill-dot"></span> Perspective</div>
+                <div class="feature-pill"><span class="pill-dot"></span> Lines</div>
+                <div class="feature-pill"><span class="pill-dot"></span> Basic Strokes</div>
+                <div class="feature-pill"><span class="pill-dot"></span> Free to start</div>
             </div>
         </div>
 
-        <div class="landing-right">
-            <div class="auth-container">
-                <div class="auth-tabs">
-                    <button class="auth-tab-btn active" data-tab="login">Log In</button>
-                    <button class="auth-tab-btn" data-tab="register">Register</button>
-                </div>
+        <span class="left-footer">© 2026 Courseverse</span>
+    </div>
 
-                <!-- Login Form -->
-                <form id="login-form" class="auth-form active" data-form="login">
-                    <h2>Welcome Back</h2>
-                    <div class="form-group">
-                        <label for="login-email">Email Address</label>
-                        <input type="email" id="login-email" name="email" required placeholder="your@email.com">
-                    </div>
-                    <div class="form-group">
-                        <label for="login-password">Password</label>
-                        <input type="password" id="login-password" name="password" required placeholder="••••••••">
-                    </div>
-                    <button type="submit" class="auth-btn">Log In</button>
-                    <p class="auth-message" id="login-message"></p>
-                    <button type="button" id="guest-btn" class="guest-link" style="margin-top: 1rem; width: 100%; border: none; background: none; cursor: pointer; text-decoration: underline; color: #666;">Continue as Guest</button>
-                </form>
+    <!-- ══ RIGHT ══ -->
+    <div class="landing-right">
+        <div class="auth-container">
 
-                <!-- Register Form -->
-                <form id="register-form" class="auth-form" data-form="register">
-                    <h2>Create Account</h2>
-                    <div class="form-group">
-                        <label for="register-name">Full Name</label>
-                        <input type="text" id="register-name" name="fullName" required placeholder="John Doe">
-                    </div>
-                    <div class="form-group">
-                        <label for="register-email">Email Address</label>
-                        <input type="email" id="register-email" name="email" required placeholder="your@email.com">
-                    </div>
-                    <div class="form-group">
-                        <label for="register-password">Password</label>
-                        <input type="password" id="register-password" name="password" required placeholder="••••••••">
-                    </div>
-                    <div class="form-group">
-                        <label for="register-confirm">Confirm Password</label>
-                        <input type="password" id="register-confirm" name="confirmPassword" required placeholder="••••••••">
-                    </div>
-                    <button type="submit" class="auth-btn">Register</button>
-                    <p class="auth-message" id="register-message"></p>
-                </form>
-
-                <!-- Success State -->
-                <div id="register-success" class="auth-form" style="text-align: center;">
-                    <h2>Welcome!</h2>
-                    <p>You are now registered, please log in.</p>
-                    <button id="success-login-btn" class="auth-btn">Log In Now</button>
-                </div>
+            <div class="auth-greeting">
+                <h2>Hello!</h2>
+                <p id="auth-subheading">Login to your account</p>
             </div>
+
+            <div class="auth-tabs">
+                <button class="auth-tab-btn active" data-tab="login">Log In</button>
+                <button class="auth-tab-btn" data-tab="register">Register</button>
+            </div>
+
+            <!-- Login -->
+            <form id="login-form" class="auth-form active" data-form="login">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" name="email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" name="password" required placeholder="••••••••">
+                </div>
+                <a href="#" class="forgot-link">Forgot password?</a>
+                <button type="submit" class="auth-btn">Log In</button>
+                <p class="auth-message" id="login-message"></p>
+                <button type="button" id="guest-btn" class="guest-link">Continue as Guest</button>
+            </form>
+
+            <!-- Register -->
+            <form id="register-form" class="auth-form" data-form="register">
+                <div class="form-group">
+                    <label for="register-name">Full Name</label>
+                    <input type="text" id="register-name" name="fullName" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email Address</label>
+                    <input type="email" id="register-email" name="email" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" name="password" required placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm">Confirm Password</label>
+                    <input type="password" id="register-confirm" name="confirmPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="auth-btn">Create Account</button>
+                <p class="auth-message" id="register-message"></p>
+            </form>
+
+            <!-- Success -->
+            <div id="register-success" class="auth-form">
+                <h2>Welcome!</h2>
+                <p>You are now registered — please log in.</p>
+                <button id="success-login-btn" class="auth-btn">Log In Now</button>
+            </div>
+
         </div>
     </div>
 
-    <script src="cookieBanner.js"></script>
-    <script type="module" src="script.js"></script>
+</div>
+
+<script>
+    // Tab switching
+    document.querySelectorAll('.auth-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.auth-tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+            btn.classList.add('active');
+            const form = document.querySelector(`[data-form="${btn.dataset.tab}"]`);
+            if (form) form.classList.add('active');
+            document.getElementById('auth-subheading').textContent =
+                btn.dataset.tab === 'login' ? 'Login to your account' : 'Create your account';
+        });
+    });
+
+    // Success → back to login
+    document.getElementById('success-login-btn')?.addEventListener('click', () => {
+        document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+        document.getElementById('login-form').classList.add('active');
+        document.querySelectorAll('.auth-tab-btn').forEach(b =>
+            b.classList.toggle('active', b.dataset.tab === 'login'));
+        document.getElementById('auth-subheading').textContent = 'Login to your account';
+    });
+</script>
+
+<script src="cookieBanner.js"></script>
+<script type="module" src="script.js"></script>
 </body>
 </html>
