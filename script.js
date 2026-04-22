@@ -424,6 +424,15 @@ document.addEventListener('DOMContentLoaded', () => {
             const email = document.getElementById('register-email').value.trim();
             const password = document.getElementById('register-password').value;
             const confirmPassword = document.getElementById('register-confirm').value;
+            const termsCheckbox = document.getElementById('register-terms');
+
+            // Validate terms checkbox
+            if (termsCheckbox && !termsCheckbox.checked) {
+                const messageEl = document.getElementById('register-message');
+                messageEl.textContent = 'You must agree to the Terms and Conditions and Privacy Policy to continue.';
+                messageEl.className = 'auth-message error';
+                return;
+            }
             
             // Validate passwords match
             if (password !== confirmPassword) {
