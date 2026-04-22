@@ -90,12 +90,8 @@ Password: TestPass123
 - Responsive design
 - ~200 lines of new styles
 
-### HTML Files Modified
-- `courseware.html` - Integrated with Firebase Auth
-- `courses.html` - Added login modal + protection
-- `perspective.html` - Added auth check + modal
-- `lines.html` - Added auth check + modal
-- `basic-strokes.html` - Added auth check + modal
+### HTML Files
+ `index.html` - Main landing page and login modal
 
 ### New Documentation
 - `LOGIN_SYSTEM.md` - Full technical documentation

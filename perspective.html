@@ -11,53 +11,83 @@
 <body>
     <!-- Login/Register Modal -->
     <div id="auth-modal" class="auth-modal hidden">
-        <div class="auth-modal-content">
-            <div class="auth-tabs">
-                <button class="auth-tab-btn active" data-tab="login">Log In</button>
-                <button class="auth-tab-btn" data-tab="register">Register</button>
+        <div class="landing-page">
+            <!-- Left Panel (Atmospheric) -->
+            <div class="landing-left">
+                <div class="grid-bg"></div>
+                <div class="orb orb-1"></div>
+                <div class="orb orb-2"></div>
+                <div class="brand-lockup">
+                    <div class="brand-mark">🎨</div>
+                    <span class="brand-name">Courseverse</span>
+                </div>
+                <div class="rule"></div>
+                <h2 class="about-heading">Master Your Craft.</h2>
+                <p class="about-body">Access foundational art tutorials designed for digital artists. Log in to track your progress.</p>
+                <div class="features">
+                    <div class="feature-pill"><span class="pill-dot"></span> Perspective</div>
+                    <div class="feature-pill"><span class="pill-dot"></span> Lines</div>
+                    <div class="feature-pill"><span class="pill-dot"></span> Basic Strokes</div>
+                </div>
             </div>
 
-            <!-- Login Tab -->
-            <form id="login-form" class="auth-form active" data-form="login">
-                <h2>Welcome Back</h2>
-                <div class="form-group">
-                    <label for="login-email">Email Address</label>
-                    <input type="email" id="login-email" name="email" required placeholder="your@email.com">
-                </div>
-                <div class="form-group">
-                    <label for="login-password">Password</label>
-                    <input type="password" id="login-password" name="password" required placeholder="••••••••">
-                </div>
-                <div class="form-group checkbox">
-                    <input type="checkbox" id="remember-me" name="rememberMe">
-                    <label for="remember-me">Remember me for 30 days</label>
-                </div>
-                <button type="submit" class="auth-btn">Log In</button>
-                <p class="auth-message" id="login-message"></p>
-            </form>
+            <!-- Right Panel (Forms) -->
+            <div class="landing-right">
+                <div class="auth-container" style="width: 100%; max-width: 360px;">
+                    <div class="auth-tabs">
+                        <button class="auth-tab-btn active" data-tab="login">Log In</button>
+                        <button class="auth-tab-btn" data-tab="register">Register</button>
+                    </div>
 
-            <!-- Register Tab -->
-            <form id="register-form" class="auth-form" data-form="register">
-                <h2>Create Account</h2>
-                <div class="form-group">
-                    <label for="register-name">Full Name</label>
-                    <input type="text" id="register-name" name="fullName" required placeholder="John Doe">
+                    <!-- Login Tab -->
+                    <form id="login-form" class="auth-form active" data-form="login">
+                        <div class="form-group">
+                            <label for="login-email">Email Address</label>
+                            <input type="email" id="login-email" name="email" required placeholder="your@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" name="password" required placeholder="••••••••">
+                        </div>
+                        <div class="form-group checkbox">
+                            <input type="checkbox" id="remember-me" name="rememberMe">
+                            <label for="remember-me">Remember me for 30 days</label>
+                        </div>
+                        <button type="submit" class="auth-btn">Log In</button>
+                        <p class="auth-message" id="login-message"></p>
+                        <button type="button" id="guest-btn" class="guest-link" style="display: block; width: 100%; margin-top: 1rem; border: none; background: none; color: #999; text-decoration: underline; cursor: pointer;">Continue as Guest</button>
+                    </form>
+
+                    <!-- Register Tab -->
+                    <form id="register-form" class="auth-form" data-form="register">
+                        <div class="form-group">
+                            <label for="register-name">Full Name</label>
+                            <input type="text" id="register-name" name="fullName" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">Email Address</label>
+                            <input type="email" id="register-email" name="email" required placeholder="your@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Password</label>
+                            <input type="password" id="register-password" name="password" required placeholder="••••••••">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-confirm">Confirm Password</label>
+                            <input type="password" id="register-confirm" name="confirmPassword" required placeholder="••••••••">
+                        </div>
+                        <button type="submit" class="auth-btn">Create Account</button>
+                        <p class="auth-message" id="register-message"></p>
+                    </form>
+
+                    <!-- Success State -->
+                    <div id="register-success" class="auth-form" style="text-align: center;">
+                        <h2 style="font-family: 'Playfair Display', serif; margin-bottom: 1rem;">Welcome!</h2>
+                        <p style="color: #666; margin-bottom: 2rem;">You are now registered — please log in.</p>
+                        <button id="success-login-btn" class="auth-btn">Log In Now</button>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="register-email">Email Address</label>
-                    <input type="email" id="register-email" name="email" required placeholder="your@email.com">
-                </div>
-                <div class="form-group">
-                    <label for="register-password">Password</label>
-                    <input type="password" id="register-password" name="password" required placeholder="••••••••">
-                </div>
-                <div class="form-group">
-                    <label for="register-confirm">Confirm Password</label>
-                    <input type="password" id="register-confirm" name="confirmPassword" required placeholder="••••••••">
-                </div>
-                <button type="submit" class="auth-btn">Register</button>
-                <p class="auth-message" id="register-message"></p>
-            </form>
+            </div>
         </div>
     </div>
 
@@ -153,6 +183,18 @@
         <p>&copy; 2026 Courseverse. All rights reserved.</p>
         <p>Contact: info@courseverse.com</p>
     </footer>
+
+    <!-- Cookie Consent Banner -->
+    <div id="cookie-banner">
+        <div>
+            <p>Cookies & Privacy</p>
+            <p>This website uses cookies to ensure you get the best experience. <a href="courseware.html#about">Learn more</a></p>
+        </div>
+        <div>
+            <button onclick="declineCookies()">Decline</button>
+            <button onclick="acceptCookies()">Accept</button>
+        </div>
+    </div>
 
     <script src="cookieBanner.js"></script>
     <script type="module" src="script.js"></script>

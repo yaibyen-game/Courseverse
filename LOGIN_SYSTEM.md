@@ -76,7 +76,7 @@ Non-Logged-In Users:
   ✓ Can see home page
   ✓ Can see featured courses on home
   ✗ Cannot click course links (prevented)
-  ✗ Cannot access course pages (redirected)
+  ✗ Cannot access course pages (redirected to index.html)
 
 Logged-In Users:
   ✓ Full access to all content
@@ -157,7 +157,7 @@ Courseverse/
 ├── script.js                 # Auth system & mobile menu
 ├── styles.css               # Auth modal styles
 ├── cookieBanner.js          # Cookie utilities
-├── courseverseHTML.html     # Home page (login modal)
+├── index.html               # Home page (login modal)
 ├── courses.html             # Courses hub (requires auth)
 ├── perspective.html         # Course (requires auth)
 ├── lines.html              # Course (requires auth)

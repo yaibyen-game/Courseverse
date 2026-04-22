@@ -1,3 +1,13 @@
+:root {
+    --dark:     #140F0E;
+    --blue:     #7CA7DC;
+    --blue-dim: rgba(124,167,220,0.12);
+    --accent:   #C4A882;
+    --white:    #F5F2EE;
+    --muted:    rgba(255,255,255,0.45);
+    --auth-bg:  #e8e4de;
+}
+
 html {
     scroll-behavior: smooth;
 }
@@ -10,6 +20,10 @@ html {
 
 body {
     line-height: 1.6;
+}
+
+.hidden {
+    display: none !important;
 }
 
 /* Header & Navigation */
@@ -289,8 +303,8 @@ footer p {
     left: 50%;
     transform: translateX(-50%);
     width: min(560px, calc(100% - 48px));
-    background: #ffffff;
-    border: 1px solid #e0e0e0;
+    background: var(--white);
+    border: 1px solid rgba(0, 0, 0, 0.1);
     border-radius: 12px;
     padding: 16px 20px;
     align-items: center;
@@ -309,18 +323,18 @@ footer p {
     margin: 0 0 4px;
     font-size: 19px;
     font-weight: 600;
-    color: #111;
+    color: var(--dark);
 }
 
 #cookie-banner p:last-child {
     margin: 0;
     font-size: 18px;
-    color: #555;
+    color: #666;
     line-height: 1.5;
 }
 
 #cookie-banner a {
-    color: #111;
+    color: var(--blue);
 }
 
 #cookie-banner > div:last-child {
@@ -343,54 +357,164 @@ footer p {
 }
 
 #cookie-banner button:last-child {
-    background: #111;
+    background: var(--dark);
     color: #fff;
     border: none;
     font-weight: 500;
 }
 
-.landing-page {
+/* ══════════════════════════════
+   MODAL WRAPPER
+══════════════════════════════ */
+.auth-modal {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100vh;
-    display: flex;
+    inset: 0;
     z-index: 1000;
-    background-color: #AB9F8F;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+}
+
+.auth-modal .landing-page {
+    width: 95%;
+    max-width: 1000px;
+    height: 85vh;
+    max-height: 700px;
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* ══════════════════════════════
+   LANDING / AUTH UI (2026)
+══════════════════════════════ */
+.landing-page {
+    display: flex;
+    background: var(--dark);
 }
 
 .landing-left {
-    flex: 1;
+    flex: 0 0 50%;
     background-color: #140F0E;
-    color: #FFFFFF;
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 5rem;
+    padding: 3rem;
+    overflow: hidden;
+}
+
+/* Atmosphere */
+.landing-left::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 20% 10%, rgba(124,167,220,0.11) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(124,167,220,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(124,167,220,0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+    opacity: 0.15;
+}
+
+.orb-1 { width: 250px; height: 250px; background: var(--blue); top: -50px; left: -50px; }
+.orb-2 { width: 200px; height: 200px; background: var(--accent); bottom: 0; right: 0; }
+
+.brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.brand-mark {
+    font-size: 1.5rem;
+}
+
+.brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--blue);
+}
+
+.rule {
+    width: 40px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--accent));
+    margin: 1.5rem 0;
+    position: relative;
+    z-index: 2;
+}
+
+.about-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: #fff;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 2;
+}
+
+.about-body {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    position: relative;
+    z-index: 2;
+}
+
+.features {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.feature-pill {
+    padding: 0.3rem 0.8rem;
+    background: rgba(124,167,220,0.1);
+    border: 1px solid rgba(124,167,220,0.2);
+    border-radius: 100px;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.7);
+}
+
+.pill-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--blue);
+    border-radius: 50%;
+    margin-right: 4px;
 }
 
 .landing-right {
-    flex: 1;
-    background-color: #F5F5F5;
+    flex: 0 0 50%;
+    background-color: var(--white);
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 2rem;
-    color: #333;
-}
-
-.landing-left .logo-large {
-    font-size: 5rem;
-    color: #7CA7DC;
-    font-weight: 700;
-    margin-bottom: 1rem;
-}
-
-.landing-left h2 {
-    font-size: 2.5rem;
-    margin-bottom: 1.5rem;
-    color: #7CA7DC;
 }
 
 @keyframes slideUp {
@@ -415,31 +539,40 @@ footer p {
     .landing-left .logo-large {
         font-size: 3rem;
     }
+    .auth-modal .landing-page {
+        height: auto;
+        max-height: 90vh;
+        flex-direction: column;
+    }
+    .landing-left { display: none; }
+    .landing-right { flex: 1; }
 }
 
 .auth-tabs {
     display: flex;
-    gap: 1rem;
-    margin-bottom: 2rem;
-    border-bottom: 2px solid #f0f0f0;
+    background: var(--auth-bg);
+    border-radius: 10px;
+    padding: 4px;
+    margin-bottom: 1.8rem;
 }
 
 .auth-tab-btn {
+    flex: 1;
     background: none;
     border: none;
-    padding: 1rem 0;
-    font-size: 1.1rem;
+    padding: 0.6rem 0;
+    font-size: 0.9rem;
     font-weight: 600;
     color: #999;
     cursor: pointer;
-    border-bottom: 3px solid transparent;
-    transition: all 0.3s ease;
-    margin-bottom: -2px;
+    border-radius: 7px;
+    transition: all 0.2s;
 }
 
 .auth-tab-btn.active {
-    color: #140F0E;
-    border-bottom-color: #140F0E;
+    background: #fff;
+    color: #1a1a2e;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
 }
 
 .auth-tab-btn:hover {
@@ -524,18 +657,18 @@ footer p {
 .auth-btn {
     width: 100%;
     padding: 0.85rem;
-    background-color: #140F0E;
+    background-color: var(--dark);
     color: white;
     border: none;
-    border-radius: 6px;
-    font-size: 1rem;
+    border-radius: 9px;
+    font-size: 0.95rem;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
 }
 
 .auth-btn:hover {
-    background-color: #0a0807;
+    background-color: var(--blue);
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(20, 15, 14, 0.3);
 }
