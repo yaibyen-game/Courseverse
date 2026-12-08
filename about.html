@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Why Courseware exists and what each of the three modules teaches.">
+  <title>About | Courseware</title>
+  <script>(function(){try{var t=localStorage.getItem('cv-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}})();</script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <h1>Why did we create this courseware?</h1>
+        <p class="lede">To help beginner artists create digital illustrations rooted in fundamental art concepts. If you have the urge to draw, you deserve the right guidance: no hidden fees, just honest, foundational tutorials in one place.</p>
+      </div>
+    </section>
+
+    <div class="rule"></div>
+
+    <section class="feature" aria-labelledby="f1">
+      <div class="feature-art" data-art="perspective"></div>
+      <div class="feature-text">
+        <span class="module">Module 1</span>
+        <h2 id="f1">Understanding perspective</h2>
+        <p>Perspective is the foundation of believable art. It gives a flat drawing the illusion of depth, distance, and three dimensional space. Without it, even detailed artwork can feel flat.</p>
+        <p>You’ll learn one and two point perspective, horizon lines, vanishing points, and how objects relate to the viewer’s eye level.</p>
+        <p><a href="perspective.html">Open the Perspective course</a></p>
+      </div>
+    </section>
+
+    <section class="feature reverse" aria-labelledby="f2">
+      <div class="feature-art" data-art="lines"></div>
+      <div class="feature-text">
+        <span class="module">Module 2</span>
+        <h2 id="f2">Mastering line control</h2>
+        <p>A line is the most basic element of any drawing, and mastering it takes deliberate practice. Confident, controlled lines communicate direction, weight, rhythm, and intention all at once.</p>
+        <p>This module covers line types, pressure control, gesture lines, and building steadiness through repetition.</p>
+        <p><a href="lines.html">Open the Lines course</a></p>
+      </div>
+    </section>
+
+    <section class="feature" aria-labelledby="f3">
+      <div class="feature-art" data-art="strokes"></div>
+      <div class="feature-text">
+        <span class="module">Module 3</span>
+        <h2 id="f3">Building with basic strokes</h2>
+        <p>Every complex illustration is built from a vocabulary of simple strokes. Producing them consistently, with the right pressure, angle, and flow, gives you the raw material to build anything you imagine.</p>
+        <p>You’ll practice hatching, cross hatching, stippling, blending, and curved strokes until your hand moves with purpose.</p>
+        <p><a href="basic-strokes.html">Open the Basic Strokes course</a></p>
+      </div>
+    </section>
+
+    <section class="quote-strip">
+      <div class="wrap">
+        <blockquote>“Every aspiring artist deserves clear, structured, and honest foundational art education, regardless of background or budget.”</blockquote>
+        <cite>The Courseware team</cite>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { initPage } from './assets/js/app.js';
+    import { cardArt } from './assets/js/art.js';
+    document.querySelectorAll('[data-art]').forEach((el) => { el.innerHTML = cardArt(el.dataset.art); });
+    initPage({ access: 'public', active: 'about' });
+  </script>
+</body>
+</html>

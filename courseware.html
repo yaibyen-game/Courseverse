@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Courseware home: pick up your lessons in perspective, lines, and basic strokes.">
+  <title>Home | Courseware</title>
+  <script>(function(){try{var t=localStorage.getItem('cv-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}})();</script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <section class="page-hero has-art">
+      <div class="hero-art-slot" id="hero-art"></div>
+      <div class="wrap">
+        <h1 id="hero-title">Master your craft, one stroke at a time.</h1>
+        <p class="lede">Foundational digital art lessons that are focused, practical, and free to start.</p>
+        <div class="hero-actions">
+          <a class="btn" href="courses.html" id="hero-cta">Go to my courses</a>
+          <a class="btn btn-ghost" href="about.html">How it works</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="rule"></div>
+
+    <section class="section" id="continue-section" hidden>
+      <div class="wrap" id="continue-slot"></div>
+    </section>
+
+    <section class="section" aria-labelledby="featured-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 id="featured-title">Featured courses</h2>
+            <p>Three modules that build on each other. Start with Perspective.</p>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="courses.html">See all progress</a>
+        </div>
+        <div class="course-grid" id="featured-grid"></div>
+      </div>
+    </section>
+
+    <section class="quote-strip">
+      <div class="wrap">
+        <blockquote>“Every aspiring artist deserves clear, structured, and honest foundational art education, regardless of background or budget.”</blockquote>
+        <cite>The Courseware team</cite>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { initPage, esc, firstName } from './assets/js/app.js';
+    import * as store from './assets/js/store.js';
+    import { COURSES, courseStats, STATUS_LABEL } from './assets/js/courses-data.js';
+    import { vpArt, cardArt } from './assets/js/art.js';
+
+    document.getElementById('hero-art').innerHTML = vpArt({ vp: [420, 190] });
+
+    const { user } = await initPage({ access: 'member', active: 'home' });
+    if (user) document.getElementById('hero-title').textContent = `Welcome back, ${firstName(user)}. Keep drawing.`;
+
+    let progress = {};
+    try { progress = await store.getProgress(); } catch (e) { console.error(e); }
+
+    // Continue where you left off: first course that's started but not finished,
+    // otherwise the first course not started.
+    const stats = COURSES.map((c) => ({ c, s: courseStats(c, progress) }));
+    const pick = stats.find(({ s }) => s.status === 'in-progress') || stats.find(({ s }) => s.status === 'not-started');
+    if (pick && pick.s.next) {
+      const started = pick.s.status === 'in-progress';
+      document.getElementById('continue-slot').innerHTML = `
+        <div class="continue-card">
+          <div>
+            <span class="kicker">${started ? 'Continue where you left off' : 'Start here'}</span>
+            <h3>${esc(pick.c.title)}: ${esc(pick.s.next.title)}</h3>
+            <p>${pick.s.doneCount} of ${pick.s.total} lessons done</p>
+          </div>
+          <a class="btn" href="${pick.c.page}#${pick.s.next.id}">${started ? 'Continue lesson' : 'Start lesson'}</a>
+        </div>`;
+      document.getElementById('continue-section').hidden = false;
+      document.getElementById('hero-cta').textContent = started ? 'Continue learning' : 'Start learning';
+    }
+
+    document.getElementById('featured-grid').innerHTML = stats.map(({ c, s }) => `
+      <article class="course-card">
+        <div class="card-art">${cardArt(c.art)}<span class="module-tag">Module ${c.module}</span></div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <h3>${esc(c.title)}</h3>
+            <span class="badge badge-${s.status}">${STATUS_LABEL[s.status]}</span>
+          </div>
+          <p>${esc(c.summary)}</p>
+          <a class="btn btn-ghost btn-sm" href="${c.page}" aria-label="Open ${esc(c.title)}">Open course</a>
+        </div>
+      </article>`).join('');
+  </script>
+</body>
+</html>

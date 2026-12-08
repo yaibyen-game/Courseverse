@@ -1,0 +1,15 @@
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Local secrets and tooling (the site itself needs none of these)
+.env
+.env.*
+node_modules/
+.claude/settings.local.json

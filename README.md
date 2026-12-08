@@ -1,0 +1,104 @@
+# Courseware
+
+Free, beginner-friendly digital art lessons: Perspective, Lines, and Basic Strokes.
+Static HTML, CSS, and JavaScript hosted on GitHub Pages, with Supabase for accounts and progress.
+
+No build step and no npm install. Open the folder and it runs.
+
+## Run it locally (VS Code)
+
+1. Open this folder in VS Code.
+2. Install the **Live Server** extension (by Ritwick Dey).
+3. Right-click `index.html` and choose **Open with Live Server**.
+
+Don't double-click the HTML files. The scripts are ES modules and browsers block them on `file://` pages.
+
+With no Supabase keys in `assets/js/config.js`, the site runs in **local demo mode**: accounts and progress save in that one browser only. A badge in the footer shows when you're in this mode. It's for testing, not real users.
+
+## Connect Supabase (real accounts)
+
+1. Create a free project at [supabase.com](https://supabase.com).
+2. Open **SQL Editor**, paste all of `supabase/schema.sql`, and run it.
+3. Go to **Project Settings > API**. Copy the **Project URL** and the **anon public** key into `assets/js/config.js`.
+4. Go to **Authentication > URL Configuration**:
+   - **Site URL:** your live site, for example `https://YOUR-USERNAME.github.io/courseware/`
+   - **Redirect URLs:** add
+     - `https://YOUR-USERNAME.github.io/courseware/**`
+     - `http://127.0.0.1:5500/**` (Live Server, for local testing)
+5. Optional: **Authentication > Providers > Email** controls whether new users must confirm their email. It's on by default. The site handles both settings.
+
+The anon key is designed to be public. User data is protected by the Row Level Security policies in `schema.sql`: each user can only read and change their own rows.
+
+**Free plan note:** Supabase pauses free projects after about a week with no activity. Data is kept, but logins fail until you press **Resume project** in the dashboard. Upgrade or keep the site in regular use once real students depend on it.
+
+## Deploy to GitHub Pages
+
+1. Push this folder to a GitHub repository.
+2. In the repo, go to **Settings > Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**, pick `main` and `/ (root)`, then save.
+4. Your site appears at `https://YOUR-USERNAME.github.io/REPO-NAME/` after a minute or two.
+
+All links are relative, so the site works at a repo URL or a custom domain. The `.nojekyll` file tells GitHub to serve the files as they are.
+
+## Project map
+
+```
+index.html            Start page: log in, register, reset password, guest
+courseware.html       Home: continue where you left off, featured courses
+courses.html          Dashboard: accurate progress for every course
+perspective.html      Lesson pages (shells; content comes from courses-data.js)
+lines.html
+basic-strokes.html
+profile.html          Name, password, theme, download data, reset, delete account
+reset.html            Where password reset emails land
+about.html  privacy.html  terms.html  404.html
+
+assets/css/theme.css      All styles. Light and dark tokens at the top.
+assets/js/config.js       App name, contact email, Supabase keys
+assets/js/courses-data.js Courses and lessons (edit this to add content)
+assets/js/store.js        All data access: Supabase or local demo mode
+assets/js/app.js          Shared header, footer, theme toggle, page access rules
+assets/js/art.js          Vanishing point drawing and course card art
+assets/js/auth-page.js    Start page logic
+assets/js/dashboard.js    Dashboard logic
+assets/js/lesson.js       Lesson engine shared by all course pages
+assets/js/profile.js      Profile page logic
+supabase/schema.sql       Database tables and security rules
+```
+
+## Adding lessons
+
+Open `assets/js/courses-data.js` and add an object to a course's `lessons` array:
+
+```js
+{ id: 'vanishing-points-2', title: 'Placing vanishing points', content: `<p>...</p>` }
+```
+
+- `id` must be unique and should never change once people have progress, because progress is saved by id.
+- Progress % is always completed lessons divided by current lessons. Adding or removing lessons keeps every user's numbers correct.
+- A course with an empty `lessons` array shows as "Coming soon".
+
+## Adding a new course
+
+1. Add a course object to `COURSES` in `courses-data.js`.
+2. Copy `lines.html`, rename it, and change `data-course` on `<main>` to the new course id.
+3. Set the course's `page` field to the new file name.
+
+## Page access
+
+| Page | Who can open it |
+| --- | --- |
+| index, about, privacy, terms, reset | Anyone |
+| courseware, courses, lesson pages | Logged-in users and guests |
+| profile | Logged-in users only |
+
+Guests can take lessons, but their progress clears when the browser closes.
+
+## Accessibility
+
+Light and dark mode follow the device setting until the user picks one. The site has keyboard focus styles, a skip link, labelled forms, live regions for messages, progress bars with ARIA values, reduced motion support, and color contrast checked for both themes.
+
+## Not built yet
+
+- Muse, the AI assistant (planned last; it needs a server-side function so the API key stays private)
+- Social login (Google), available in Supabase whenever you want it

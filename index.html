@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Courseware: free, focused digital art lessons for beginners. Perspective, lines, and basic strokes.">
+  <title>Courseware | Learn digital art foundations</title>
+  <script>(function(){try{var t=localStorage.getItem('cv-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}})();</script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body>
+  <a class="skip-link" href="#auth">Skip to log in</a>
+
+  <main class="landing">
+    <!-- Brand panel: always dark, like the original -->
+    <section class="brand-panel" aria-labelledby="brand-title">
+      <div id="vp-slot"></div>
+      <div class="content">
+        <a class="logo" href="index.html" id="brand-logo"><span>Courseware</span></a>
+        <p class="slogan">Art tips and foundations for beginner digital artists</p>
+
+        <div class="why">
+          <h1 id="brand-title">Why did we create this?</h1>
+          <p>This courseware helps beginner artists create digital illustrations rooted in fundamental art concepts, giving you the foundation every artist needs before anything else.</p>
+          <p>If you have the urge to draw, we're here to guide it. <strong>No hidden fees.</strong> Just honest, focused tutorials in one place.</p>
+        </div>
+
+        <ul class="pills" aria-label="What you'll learn">
+          <li class="pill">Perspective</li>
+          <li class="pill">Lines</li>
+          <li class="pill">Basic Strokes</li>
+          <li class="pill">Free to start</li>
+        </ul>
+      </div>
+      <span class="copyright">&copy; 2026 Courseware</span>
+    </section>
+
+    <!-- Auth panel: follows light / dark theme -->
+    <section class="auth-panel" id="auth" aria-label="Log in or create an account">
+      <div class="auth-panel-top"><button class="icon-btn" type="button" data-theme-toggle></button></div>
+
+      <div class="auth-card">
+        <!-- Login + register -->
+        <div id="view-main">
+          <h2 id="auth-title">Hello!</h2>
+          <p class="sub" id="auth-sub">Log in to continue your lessons.</p>
+
+          <div class="tabs" role="tablist" aria-label="Account">
+            <button class="tab" type="button" role="tab" id="tab-login" aria-controls="panel-login" aria-selected="true">Log in</button>
+            <button class="tab" type="button" role="tab" id="tab-register" aria-controls="panel-register" aria-selected="false" tabindex="-1">Register</button>
+          </div>
+
+          <form id="panel-login" role="tabpanel" aria-labelledby="tab-login" novalidate>
+            <div class="field">
+              <label for="login-email">Email address</label>
+              <input class="input" type="email" id="login-email" name="email" autocomplete="email" required placeholder="you@email.com">
+            </div>
+            <div class="field">
+              <label for="login-password">Password</label>
+              <div class="input-wrap">
+                <input class="input" type="password" id="login-password" name="password" autocomplete="current-password" required>
+                <button class="reveal-btn" type="button" data-reveal="login-password" aria-pressed="false">Show</button>
+              </div>
+            </div>
+            <div class="forgot-row"><button class="text-btn" type="button" data-view="forgot">Forgot password?</button></div>
+            <button class="btn btn-block" type="submit">Log in</button>
+            <p class="form-msg" id="login-msg" role="alert"></p>
+          </form>
+
+          <form id="panel-register" role="tabpanel" aria-labelledby="tab-register" novalidate hidden>
+            <div class="field">
+              <label for="reg-name">Full name</label>
+              <input class="input" type="text" id="reg-name" name="fullName" autocomplete="name" required maxlength="80" placeholder="Juan Dela Cruz">
+            </div>
+            <div class="field">
+              <label for="reg-email">Email address</label>
+              <input class="input" type="email" id="reg-email" name="email" autocomplete="email" required placeholder="you@email.com">
+            </div>
+            <div class="field">
+              <label for="reg-password">Password</label>
+              <div class="input-wrap">
+                <input class="input" type="password" id="reg-password" name="password" autocomplete="new-password" required minlength="8" aria-describedby="reg-password-hint">
+                <button class="reveal-btn" type="button" data-reveal="reg-password" aria-pressed="false">Show</button>
+              </div>
+              <span class="hint" id="reg-password-hint">At least 8 characters.</span>
+            </div>
+            <div class="field">
+              <label for="reg-confirm">Confirm password</label>
+              <input class="input" type="password" id="reg-confirm" name="confirm" autocomplete="new-password" required>
+            </div>
+            <label class="check">
+              <input type="checkbox" id="reg-terms" required>
+              <span>I agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>, and understand my data is processed under the Philippine Data Privacy Act of 2012 (RA 10173).</span>
+            </label>
+            <button class="btn btn-block" type="submit">Create account</button>
+            <p class="form-msg" id="register-msg" role="alert"></p>
+          </form>
+
+          <p class="auth-alt">Just looking around? <button class="text-btn" type="button" id="guest-btn">Continue as guest</button></p>
+        </div>
+
+        <!-- Forgot password -->
+        <form id="view-forgot" novalidate hidden>
+          <h2>Reset your password</h2>
+          <p class="sub">Enter your account email and we'll send you a reset link.</p>
+          <div class="field">
+            <label for="forgot-email">Email address</label>
+            <input class="input" type="email" id="forgot-email" autocomplete="email" required placeholder="you@email.com">
+          </div>
+          <button class="btn btn-block" type="submit">Send reset link</button>
+          <p class="form-msg" id="forgot-msg" role="alert"></p>
+          <p class="auth-alt"><button class="text-btn" type="button" data-view="main">Back to log in</button></p>
+        </form>
+
+        <!-- After registering when email confirmation is on -->
+        <div id="view-confirm" hidden>
+          <h2>Check your email</h2>
+          <p class="sub">We sent a confirmation link to <strong id="confirm-email"></strong>. Open it, then log in here.</p>
+          <button class="btn btn-block" type="button" data-view="main">Back to log in</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <noscript><p class="notice notice-danger" style="margin:1rem">Courseware needs JavaScript turned on to log in and track progress.</p></noscript>
+  <script type="module" src="assets/js/auth-page.js"></script>
+</body>
+</html>

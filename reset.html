@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Set a new password | Courseware</title>
+  <script>(function(){try{var t=localStorage.getItem('cv-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}})();</script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <div class="wrap section" style="max-width:460px">
+      <div id="reset-loading" class="loading"><div class="spinner"></div>Checking your reset link…</div>
+
+      <form id="reset-form" class="panel" novalidate hidden>
+        <h1 style="font-size:var(--step-3);margin-bottom:0.4rem">Set a new password</h1>
+        <p class="muted" style="margin-bottom:1.4rem">Use at least 8 characters.</p>
+        <div class="field">
+          <label for="reset-password">New password</label>
+          <input class="input" id="reset-password" type="password" autocomplete="new-password" minlength="8" required>
+        </div>
+        <div class="field">
+          <label for="reset-confirm">Confirm new password</label>
+          <input class="input" id="reset-confirm" type="password" autocomplete="new-password" required>
+        </div>
+        <button class="btn btn-block" type="submit">Save new password</button>
+        <p class="form-msg" id="reset-msg" role="alert"></p>
+      </form>
+
+      <div id="reset-invalid" class="empty-state" hidden>
+        <h1 style="font-size:var(--step-2);margin-bottom:0.5rem">This link has expired</h1>
+        <p>Reset links work once and expire after a short time. Request a new one.</p>
+        <a class="btn" href="index.html#forgot">Request a new link</a>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { initPage, flash, go } from './assets/js/app.js';
+    import * as store from './assets/js/store.js';
+
+    const { user } = await initPage({ access: 'public' });
+    document.getElementById('reset-loading').hidden = true;
+
+    if (!user || store.mode === 'local') {
+      document.getElementById('reset-invalid').hidden = false;
+    } else {
+      const form = document.getElementById('reset-form');
+      const msg = document.getElementById('reset-msg');
+      form.hidden = false;
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const pw = document.getElementById('reset-password');
+        const confirm = document.getElementById('reset-confirm');
+        msg.className = 'form-msg error';
+        if (pw.value.length < 8) { pw.focus(); msg.textContent = 'Password needs at least 8 characters.'; return; }
+        if (pw.value !== confirm.value) { confirm.focus(); msg.textContent = 'Passwords don’t match.'; return; }
+        try {
+          await store.updatePassword(pw.value);
+          flash('Password updated. You’re logged in.');
+          go('courses.html');
+        } catch (err) { msg.textContent = err.message; }
+      });
+    }
+  </script>
+</body>
+</html>

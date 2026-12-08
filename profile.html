@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manage your Courseware profile, password, and privacy settings.">
+  <title>Profile and privacy | Courseware</title>
+  <script>(function(){try{var t=localStorage.getItem('cv-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}})();</script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="profile-layout">
+
+        <section class="panel" aria-labelledby="profile-name">
+          <div class="profile-id">
+            <span class="avatar avatar-lg" id="profile-avatar" aria-hidden="true"></span>
+            <div>
+              <h1 id="profile-name">Your profile</h1>
+              <p class="muted" id="profile-since"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="details-title">
+          <h2 id="details-title">Account details</h2>
+          <p>Your name appears in greetings around the site. Only you can see it.</p>
+          <form id="details-form" novalidate>
+            <div class="field">
+              <label for="full-name">Full name</label>
+              <input class="input" id="full-name" type="text" autocomplete="name" maxlength="80" required>
+            </div>
+            <div class="field">
+              <label for="email">Email address</label>
+              <input class="input" id="email" type="email" readonly aria-describedby="email-hint">
+              <span class="hint" id="email-hint">Your login email. Contact us if you need to change it.</span>
+            </div>
+            <button class="btn" type="submit">Save changes</button>
+            <p class="form-msg" id="details-msg" role="status"></p>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="password-title">
+          <h2 id="password-title">Password</h2>
+          <p>Choose a new password with at least 8 characters.</p>
+          <form id="password-form" novalidate>
+            <div class="field">
+              <label for="new-password">New password</label>
+              <input class="input" id="new-password" type="password" autocomplete="new-password" minlength="8" required>
+            </div>
+            <div class="field">
+              <label for="confirm-password">Confirm new password</label>
+              <input class="input" id="confirm-password" type="password" autocomplete="new-password" required>
+            </div>
+            <button class="btn" type="submit">Update password</button>
+            <p class="form-msg" id="password-msg" role="status"></p>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="progress-title">
+          <h2 id="progress-title">Course progress</h2>
+          <p>A summary of what you’ve completed.</p>
+          <ul class="progress-list" id="progress-list"></ul>
+        </section>
+
+        <section class="panel" aria-labelledby="appearance-title">
+          <h2 id="appearance-title">Appearance</h2>
+          <p>Saved on this device only.</p>
+          <div class="field" style="max-width:280px">
+            <label for="theme-select">Theme</label>
+            <select class="input" id="theme-select">
+              <option value="system">Match my device</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="privacy-title">
+          <h2 id="privacy-title">Your data and privacy</h2>
+          <p>Under the Data Privacy Act of 2012 you can access, correct, and erase your personal data. These controls let you do that yourself.</p>
+          <dl class="kv" style="margin-bottom:1.4rem">
+            <dt>What we store</dt><dd>Your name, email, and which lessons you’ve completed</dd>
+            <dt>On this device</dt><dd>Your login session and theme choice</dd>
+            <dt>Tracking or ads</dt><dd>None</dd>
+          </dl>
+          <div class="row-actions">
+            <button class="btn btn-ghost" type="button" id="export-btn">Download my data</button>
+            <button class="btn btn-ghost" type="button" id="reset-all-btn">Reset all progress</button>
+            <a class="btn btn-quiet" href="privacy.html">Read the privacy policy</a>
+          </div>
+        </section>
+
+        <section class="panel panel-danger" aria-labelledby="delete-title">
+          <h2 id="delete-title">Delete account</h2>
+          <p>Permanently deletes your account, profile, and all progress. This can’t be undone.</p>
+          <button class="btn btn-danger" type="button" id="delete-btn">Delete my account</button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-dialog-title">
+    <form method="dialog" id="delete-form">
+      <h2 id="delete-dialog-title">Delete your account?</h2>
+      <p>Your profile and all lesson progress will be erased right away. Type <strong>DELETE</strong> to confirm.</p>
+      <div class="field">
+        <label for="delete-confirm">Type DELETE</label>
+        <input class="input" id="delete-confirm" autocomplete="off" spellcheck="false">
+      </div>
+      <p class="form-msg" id="delete-msg" role="alert"></p>
+      <div class="row-actions">
+        <button class="btn btn-ghost" type="button" id="delete-cancel">Cancel</button>
+        <button class="btn btn-danger" type="submit" id="delete-confirm-btn">Delete forever</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="assets/js/profile.js"></script>
+</body>
+</html>
