@@ -1,6 +1,6 @@
 # Courseware
 
-Free, beginner-friendly digital art lessons: Perspective, Lines, and Basic Strokes.
+Free, beginner-friendly digital art lessons in seven modules: Free Software, Lines, Shapes & Contour Lining, Perspective, Basic Strokes & Shading, Light & Shadow, and Color Theory.
 Static HTML, CSS, and JavaScript hosted on GitHub Pages, with Supabase for accounts and progress.
 
 No build step and no npm install. Open the folder and it runs.
@@ -46,9 +46,13 @@ All links are relative, so the site works at a repo URL or a custom domain. The 
 index.html            Start page: log in, register, reset password, guest
 courseware.html       Home: continue where you left off, featured courses
 courses.html          Dashboard: accurate progress for every course
-perspective.html      Lesson pages (shells; content comes from courses-data.js)
+software.html         Lesson pages, one per module (shells; content comes from courses-data.js)
 lines.html
+shapes-contour.html
+perspective.html
 basic-strokes.html
+light-shadow.html
+color-theory.html
 profile.html          Name, password, theme, download data, reset, delete account
 reset.html            Where password reset emails land
 about.html  privacy.html  terms.html  404.html
@@ -59,6 +63,7 @@ assets/js/courses-data.js Courses and lessons (edit this to add content)
 assets/js/store.js        All data access: Supabase or local demo mode
 assets/js/app.js          Shared header, footer, theme toggle, page access rules
 assets/js/art.js          Vanishing point drawing and course card art
+assets/lessons/           Web copies of lesson pictures and practice sheets, one folder per course
 assets/js/auth-page.js    Start page logic
 assets/js/dashboard.js    Dashboard logic
 assets/js/lesson.js       Lesson engine shared by all course pages

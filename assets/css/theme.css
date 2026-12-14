@@ -553,6 +553,35 @@ select.input { appearance: auto; }
 .art-strokes { background: linear-gradient(135deg, #0e1a1a 0%, #0d2020 100%); }
 .art-strokes span { position: absolute; border-radius: 45%; opacity: 0.22; }
 .art-default { background: linear-gradient(135deg, #1E1A2E 0%, #140F0E 100%); }
+.art-software { background: linear-gradient(135deg, #16202c 0%, #121820 100%); }
+.art-software span {
+  position: absolute; aspect-ratio: 16 / 10; border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(124, 167, 220, 0.4);
+  display: flex; gap: 5px; padding: 7px 9px; align-items: flex-start;
+}
+.art-software span:nth-child(2) { border-color: rgba(196, 168, 130, 0.5); }
+.art-software i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); }
+.art-shapes { background: linear-gradient(135deg, #1f1a14 0%, #14110e 100%); display: grid; place-items: center; padding: 1rem 1.5rem; }
+.art-shapes svg { width: 100%; height: 100%; }
+.art-shapes svg * { fill: none; stroke: rgba(196, 168, 130, 0.75); stroke-width: 3; }
+.art-shapes svg rect { stroke: rgba(124, 167, 220, 0.8); }
+.art-shapes svg .soft { stroke: rgba(255, 255, 255, 0.12); stroke-width: 2; }
+.art-light { background: linear-gradient(160deg, #2a2420 0%, #141110 100%); }
+.art-light .sphere {
+  position: absolute; left: 34%; top: 18%; width: 30%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #f5f2ee 0%, #b8aca3 26%, #4d443e 62%, #2a2420 78%, #3a322d 100%);
+}
+.art-light .cast {
+  position: absolute; left: 46%; top: 66%; width: 40%; height: 14%; border-radius: 50%;
+  background: radial-gradient(ellipse at 30% 50%, rgba(0, 0, 0, 0.75), transparent 70%);
+}
+.art-color { background: linear-gradient(135deg, #1c1816 0%, #121010 100%); display: grid; place-items: center; }
+.art-color .wheel {
+  width: 46%; aspect-ratio: 1; border-radius: 50%;
+  background: conic-gradient(#d62828, #ee7d1f, #f2c12e, #9cc23a, #3a9a46, #1f8f8a, #1d4fbf, #4a3fb0, #7b3fa0, #b02e6e, #d62828);
+  mask: radial-gradient(circle, transparent 34%, #000 35%);
+  opacity: 0.85;
+}
 
 /* ---------- Lesson page ---------- */
 .course-head { padding: 2.5rem 0 2rem; border-bottom: 1px solid var(--line); }
@@ -603,6 +632,41 @@ select.input { appearance: auto; }
 .video-note { position: absolute; bottom: 0.7rem; left: 0; right: 0; font-size: var(--step--1); color: var(--text-3); }
 .video-credit { margin-top: 0.5rem; font-size: var(--step--1); color: var(--text-3); }
 .lesson-content { color: var(--text-2); font-size: 1.05rem; }
+
+/* Lesson pictures. Source art is drawn on white, so it keeps a white card in both themes. */
+.lesson-figure { margin: 1.4rem 0; }
+.lesson-figure img {
+  width: 100%; height: auto; background: #fff;
+  border: 1px solid var(--line); border-radius: var(--radius-m);
+}
+.lesson-figure figcaption { margin-top: 0.5rem; font-size: 0.92rem; color: var(--text-3); }
+.practice-sheet figcaption a { font-weight: 600; }
+.figure-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 0 1rem; }
+.figure-grid .lesson-figure { margin: 0.6rem 0; }
+.step-gallery {
+  list-style: none; padding: 0 !important; max-width: none !important; counter-reset: step;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 1rem;
+}
+.step-gallery li { counter-increment: step; margin: 0 !important; }
+.step-gallery .lesson-figure { margin: 0; }
+.step-gallery figcaption::before { content: counter(step) ". "; font-weight: 700; color: var(--text-2); }
+
+/* Tables: app comparison and activity rubrics */
+.lesson-table { width: 100%; max-width: 40rem; border-collapse: collapse; margin: 1.4rem 0; font-size: 0.95rem; }
+.lesson-table caption { text-align: left; font-weight: 600; color: var(--text); padding-bottom: 0.5rem; }
+.lesson-table th, .lesson-table td { text-align: left; padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.lesson-table thead th { color: var(--text); background: var(--surface-2); font-weight: 600; }
+.lesson-table tfoot th, .lesson-table tfoot td { color: var(--text); font-weight: 700; border-bottom: 0; }
+.lesson-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Value scale and color chips */
+.value-scale {
+  display: grid; grid-template-columns: repeat(9, 1fr); max-width: 32rem; height: 3rem; margin: 1.4rem 0;
+  border: 1px solid var(--line-strong); border-radius: var(--radius-s); overflow: hidden;
+}
+.swatches { list-style: none; padding: 0 !important; display: flex; flex-wrap: wrap; gap: 0.9rem 1.2rem; margin: 0.8rem 0 1.2rem; }
+.swatches li { margin: 0 !important; display: grid; justify-items: center; gap: 0.35rem; font-size: 0.85rem; color: var(--text-3); min-width: 3.5rem; }
+.swatches .chip { width: 3rem; height: 3rem; border-radius: 50%; border: 1px solid var(--line-strong); }
 .lesson-content > * + * { margin-top: 1rem; }
 .lesson-content h3 { margin-top: 1.8rem; color: var(--text); }
 .lesson-content ul, .lesson-content ol { padding-left: 1.3rem; max-width: 66ch; }

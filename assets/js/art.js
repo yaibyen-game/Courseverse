@@ -2,7 +2,8 @@
 // Generative art
 // The vanishing point drawing is the site's signature: a horizon, a
 // vanishing point, and a box built from construction lines, drawn once on
-// load. Card art keeps the original perspective / lines / strokes pieces.
+// load. Card art keeps the original perspective / lines / strokes pieces and
+// adds software, shapes, light and color for the newer modules.
 // ==========================================================================
 
 /**
@@ -64,6 +65,26 @@ export function cardArt(kind) {
     ];
     return `<div class="art art-strokes">${blobs.map(([w, h, c, t, l, r]) =>
       `<span style="width:${w}px;height:${h}px;background:${c};top:${t}%;left:${l}%;transform:rotate(${r}deg)"></span>`).join('')}</div>`;
+  }
+  if (kind === 'software') {
+    // Three overlapping app windows
+    const wins = [[12, 22, 46], [30, 34, 46], [48, 46, 40]];
+    return `<div class="art art-software">${wins.map(([l, t, w]) =>
+      `<span style="left:${l}%;top:${t}%;width:${w}%"><i></i><i></i><i></i></span>`).join('')}</div>`;
+  }
+  if (kind === 'shapes') {
+    return `<div class="art art-shapes"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+      <circle cx="90" cy="110" r="52"/>
+      <rect x="160" y="62" width="92" height="92" rx="2"/>
+      <path d="M330 52 L378 158 L282 158 Z"/>
+      <ellipse cx="205" cy="186" rx="150" ry="14" class="soft"/>
+    </svg></div>`;
+  }
+  if (kind === 'light') {
+    return '<div class="art art-light"><span class="cast"></span><span class="sphere"></span></div>';
+  }
+  if (kind === 'color') {
+    return '<div class="art art-color"><span class="wheel"></span></div>';
   }
   return '<div class="art art-default"></div>';
 }
