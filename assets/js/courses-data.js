@@ -23,6 +23,11 @@
 // ---------- small helpers for lesson pictures ----------
 const src = (course, file) => `assets/lessons/${course}/${file}`;
 
+// A self-hosted lesson video: assets/videos/<name>.mp4 with a poster frame <name>.webp
+const hosted = (name, length) => ({
+  file: `assets/videos/${name}.mp4`, poster: `assets/videos/${name}.webp`, length,
+});
+
 /** One picture with an optional caption. */
 const fig = (course, file, w, h, alt, caption = '') => `
   <figure class="lesson-figure">
@@ -295,7 +300,7 @@ export const COURSES = [
       {
         id: 'building-from-shapes',
         title: 'Building objects from shapes',
-        video: { youtube: '', length: '8:07' },
+        video: hosted('shapes-contour/building-from-shapes', '8:07'),
         content: `
           <p>Almost any subject can be built from basic shapes. Find the biggest shape first, add the smaller ones that attach to it, then refine the outline into the real object.</p>
           <p>The video builds a chick from overlapping ovals and a standing figure from simple blocks. The examples below show the same idea on everyday subjects.</p>
@@ -422,7 +427,7 @@ export const COURSES = [
       {
         id: 'three-point',
         title: 'Three point perspective',
-        video: { youtube: '', length: '2:29' },
+        video: hosted('perspective/three-point', '2:29'),
         content: `
           <p>Three point perspective adds a third vanishing point above or below the horizon. Use it when the viewer looks up at something tall, like a tower, or down from a height.</p>
           <p>Vertical edges no longer stay straight up and down. They lean toward the third point, which gives the drawing a strong sense of height or depth.</p>
@@ -462,7 +467,7 @@ export const COURSES = [
       {
         id: 'hatching',
         title: 'Hatching',
-        video: { youtube: '', length: '0:52' },
+        video: hosted('basic-strokes/hatching', '0:52'),
         content: `
           <p>Hatching uses parallel lines to build tone. The closer the lines, the darker the value.</p>
           ${fig('basic-strokes', 'hatching-guide.webp', 900, 394, 'A character drawn twice: plain on the left, with hatched shadows on the right.')}
@@ -479,7 +484,7 @@ export const COURSES = [
       {
         id: 'cross-hatching',
         title: 'Cross hatching',
-        video: { youtube: '', length: '1:00' },
+        video: hosted('basic-strokes/cross-hatching', '1:00'),
         content: `
           <p>Cross hatching layers sets of lines at different angles to deepen shadow and add texture.</p>
           <p>Start with one layer of parallel lines. Add a second layer at an angle across the darker areas, and a third only in the deepest shadows.</p>
@@ -488,7 +493,7 @@ export const COURSES = [
       {
         id: 'woven-hatching',
         title: 'Woven hatching',
-        video: { youtube: '', length: '1:01' },
+        video: hosted('basic-strokes/woven-hatching', '1:01'),
         content: `
           <p>Woven hatching interlocks small patches of lines, like a basket weave. It adds both tone and a woven texture.</p>
           ${fig('basic-strokes', 'woven-hatching-guide.webp', 900, 282, 'A bowl of ramen drawn twice: line art on the left, with woven hatching in the darker areas on the right.')}
@@ -504,7 +509,7 @@ export const COURSES = [
       {
         id: 'contour-shading',
         title: 'Contour shading',
-        video: { youtube: '', length: '0:52' },
+        video: hosted('basic-strokes/contour-shading', '0:52'),
         content: `
           <p>Contour shading uses curved strokes that follow an object's surface, like lines wrapping around a ball. The direction of the lines tells the viewer the form is round.</p>
           ${fig('basic-strokes', 'contour-shading-guide.webp', 900, 226, 'Three spheres showing curved lines building up from light to dark on the shadow side.')}
@@ -517,7 +522,7 @@ export const COURSES = [
       {
         id: 'stippling',
         title: 'Stippling',
-        video: { youtube: '', length: '1:49' },
+        video: hosted('basic-strokes/stippling', '1:49'),
         content: `
           <p>Stippling builds value with dots. More dots, placed closer, make darker areas.</p>
           ${fig('basic-strokes', 'stippling-guide.webp', 900, 268, 'A penguin in a jester hat drawn three times with dots, getting darker each time.')}
@@ -533,7 +538,7 @@ export const COURSES = [
       {
         id: 'texture-shading',
         title: 'Texture shading',
-        video: { youtube: '', length: '1:01' },
+        video: hosted('basic-strokes/texture-shading', '1:01'),
         content: `
           <p>Texture shading uses a soft or textured brush to lay down tone, then builds on it so the surface reads as hair, cloth, wood or skin.</p>
           ${fig('basic-strokes', 'texture-shading-guide.webp', 900, 436, 'A character shaded twice: a first light layer on the left, a darker second layer on the right.')}
@@ -546,7 +551,7 @@ export const COURSES = [
       {
         id: 'scumbling',
         title: 'Scumbling',
-        video: { youtube: '', length: '1:17' },
+        video: hosted('basic-strokes/scumbling', '1:17'),
         content: `
           <p>Scumbling builds tone with small, overlapping scribbles. It gives a soft, lively texture that suits fur, foliage and rough surfaces.</p>
           ${fig('basic-strokes', 'scumbling-guide.webp', 900, 246, 'A sphere built up from loose scribbled marks, light to dark.')}
@@ -562,7 +567,7 @@ export const COURSES = [
       {
         id: 'blending-curves',
         title: 'Blending',
-        video: { youtube: '', length: '1:01' },
+        video: hosted('basic-strokes/blending', '1:01'),
         content: `
           <p>Blending softens the jump between tones. A soft brush at low opacity lets you build a smooth gradient in a few passes.</p>
           <p>Use it lightly. Over blending wipes out texture and can make a drawing look muddy.</p>
@@ -587,7 +592,7 @@ export const COURSES = [
       {
         id: 'light-logic',
         title: 'How light behaves',
-        video: { youtube: '', length: '11:57' },
+        video: hosted('light-shadow/light-and-shadow-lecture', '11:57'),
         content: `
           <p>Light, shadow and tone are how you use light and dark values to make a flat drawing look three dimensional. The video is the full recorded lesson for this module.</p>
           <p>Light makes an object look solid by creating different areas: highlights, mid tones and shadows. A single, direct light source makes those areas easier to see. Study simple forms such as spheres, cubes, cones and cylinders first, then apply what you learn to anything.</p>
@@ -613,6 +618,7 @@ export const COURSES = [
       {
         id: 'three-areas',
         title: 'The three areas of a form',
+        sketchCheck: 'tone',
         content: `
           <p>Every lit object has three main areas:</p>
           <ol>
@@ -629,7 +635,8 @@ export const COURSES = [
             <li>${fig('light-shadow', 'sphere-step-5.webp', 800, 566, 'Step 5: the darkest band added along the shadow line.', 'Deepen the core of the form shadow.')}</li>
             <li>${fig('light-shadow', 'sphere-step-6.webp', 800, 566, 'Step 6: a lighter band at the lower edge of the shadow side.', 'Lift out reflected light near the bottom edge.')}</li>
             <li>${fig('light-shadow', 'sphere-step-7.webp', 800, 566, 'Step 7: the finished shaded sphere with its cast shadow, guide lines removed.', 'Remove the guides and soften the edges.')}</li>
-          </ol>`,
+          </ol>
+          <p class="try"><strong>Try this today:</strong> Shade your own sphere following the seven steps, then check it below.</p>`,
       },
       {
         id: 'light-side',
@@ -746,7 +753,7 @@ export const COURSES = [
       {
         id: 'color-mixing',
         title: 'Primary, secondary and tertiary colors',
-        video: { youtube: '', length: '5:22' },
+        video: hosted('color-theory/color-mixing', '5:22'),
         content: `
           <h3>Primary colors</h3>
           <p>Red, yellow and blue. You can't mix them from other colors, and every other color on the wheel comes from them.</p>
@@ -762,7 +769,7 @@ export const COURSES = [
       {
         id: 'color-properties',
         title: 'Hue, value and saturation',
-        video: { youtube: '', length: '6:21' },
+        video: hosted('color-theory/color-properties', '6:21'),
         content: `
           <ul>
             <li><strong>Hue</strong> is the color itself. If a character's hair is red, red is its hue.</li>
@@ -782,7 +789,7 @@ export const COURSES = [
       {
         id: 'color-harmony',
         title: 'Color harmony',
-        video: { youtube: '', length: '3:34' },
+        video: hosted('color-theory/color-harmony', '3:34'),
         content: `
           <p>A color harmony, or scheme, is a set of colors chosen by their place on the color wheel. Four simple ones:</p>
           <h3>Monochromatic</h3>

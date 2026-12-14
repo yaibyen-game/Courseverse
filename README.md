@@ -79,15 +79,39 @@ Open `assets/js/courses-data.js` and add an object to a course's `lessons` array
 { id: 'vanishing-points-2', title: 'Placing vanishing points', content: `<p>...</p>` }
 ```
 
-To add a video, upload it to YouTube as **Unlisted** and add a `video` field with the 11-character id from the link (`youtu.be/ID` or `watch?v=ID`):
+Lesson videos are self-hosted in `assets/videos/<course>/`. To add one, compress it, then use the `hosted` helper in `courses-data.js`:
 
-```js
-{ id: 'hatching', title: 'Hatching', video: { youtube: 'AbCdEfGhIjK', length: '0:52' }, content: `<p>...</p>` }
+```sh
+ffmpeg -i original.mp4 -vf "scale=-2:'min(720,ih)'" -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p   -c:a aac -b:a 96k -ac 2 -movflags +faststart assets/videos/basic-strokes/hatching.mp4
+ffmpeg -ss 8 -i assets/videos/basic-strokes/hatching.mp4 -frames:v 1 -vf scale=960:-2 assets/videos/basic-strokes/hatching.webp
 ```
 
-- `length` and `credit` (for example `'Video by Davies Media Design'`) are optional.
+```js
+{ id: 'hatching', title: 'Hatching', video: hosted('basic-strokes/hatching', '0:52'), content: `<p>...</p>` }
+```
+
+- The `.webp` is the poster frame shown before play. Videos use `preload="none"`, so nothing downloads until the learner presses play.
+- Keep every file well under GitHub's 100 MB limit (the settings above give about 1–2.5 MB per minute), and commit a video only when it's final: replaced files stay in git history.
+- To add captions, put a WebVTT file next to the video and add `captions: 'assets/videos/…vtt'` to the video object.
+
+Other creators' tutorials are embedded from YouTube instead of re-uploaded. Use the 11-character id from the link (`youtu.be/ID` or `watch?v=ID`):
+
+```js
+video: { youtube: 'AbCdEfGhIjK', length: '8:09', credit: 'Video by Davies Media Design' }
+```
+
 - Leave `youtube` empty (`''`) to show a "Video coming soon" box.
 - Nothing loads from YouTube until the learner presses play.
+
+### Sketch check (prototype)
+
+Add `sketchCheck: 'tone'` to a lesson to let learners check a photo or scan of their shading. Everything runs in the learner's browser (`assets/js/sketch-check.js`) and nothing is uploaded or saved:
+
+- Tone measurements run on every device: value steps used, darkest tone, halftones.
+- Browsers with WebGPU can also ask an on-device AI model (SmolVLM-500M via Transformers.js) a few narrow questions: is it a camera photo, is it shaded, where is the light. The model downloads once (about 360 MB) from Hugging Face and stays in the browser cache.
+- Leaving the lesson deletes the sketch and feedback, after a warning.
+
+Only *The three areas of a form* (Light & Shadow) uses it so far.
 
 - `id` must be unique and should never change once people have progress, because progress is saved by id.
 - Progress % is always completed lessons divided by current lessons. Adding or removing lessons keeps every user's numbers correct.

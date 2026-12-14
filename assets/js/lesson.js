@@ -8,6 +8,7 @@
 import { initPage, esc, toast, flash, go } from './app.js';
 import * as store from './store.js';
 import { getCourse, courseStats } from './courses-data.js';
+import { sketchCheckBlock, mountSketchCheck, hasSketchFeedback, clearSketchCheck } from './sketch-check.js';
 
 const CHECK = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -36,6 +37,7 @@ if (lessons.length) {
   renderLesson(false);
   window.addEventListener('hashchange', () => { index = indexFromHash(); renderLesson(true); });
 }
+guardSketchFeedback();
 
 function stats() { return courseStats(course, progress); }
 
@@ -115,6 +117,7 @@ function renderList() {
 }
 
 function renderLesson(moveFocus) {
+  clearSketchCheck(); // sketch feedback never follows the learner to another lesson
   const lesson = lessons[index];
   const isDone = stats().done.includes(lesson.id);
   const isLast = index === lessons.length - 1;
@@ -132,6 +135,7 @@ function renderLesson(moveFocus) {
     <h2 id="lesson-title" tabindex="-1">${esc(lesson.title)}</h2>
     ${videoBlock(lesson)}
     <div class="lesson-content">${lesson.content}</div>
+    ${sketchCheckBlock(lesson)}
     <div class="lesson-controls">
       ${prev ? `<a class="btn btn-ghost" href="#${prev.id}">Previous</a>` : '<span></span>'}
       <div class="right">
@@ -142,6 +146,7 @@ function renderLesson(moveFocus) {
 
   document.getElementById('complete-btn')?.addEventListener('click', () => complete(lesson, next));
   document.getElementById('video-play')?.addEventListener('click', () => playVideo(lesson));
+  mountSketchCheck(lesson);
   renderList();
   renderProgress();
   if (moveFocus) {
@@ -151,15 +156,28 @@ function renderLesson(moveFocus) {
 }
 
 // --------------------------------------------------------------------------
-// Lesson videos (unlisted YouTube)
-// A lesson may have: video: { youtube: 'VIDEO_ID', length: '5:22', credit: 'Video by …' }
-// Nothing loads from YouTube until the learner presses play, so opening a
-// lesson sets no third-party cookies. An empty id shows "Video coming soon".
+// Lesson videos
+// Self-hosted:  video: { file: 'assets/videos/…mp4', poster: '…webp', captions: '…vtt', length: '5:22' }
+//   Plays from this site. preload="none" means nothing downloads until play.
+// YouTube:      video: { youtube: 'VIDEO_ID', length: '5:22', credit: 'Video by …' }
+//   Used for other creators' tutorials. Nothing loads from YouTube until the
+//   learner presses play, so opening a lesson sets no third-party cookies.
+// Neither a file nor a valid id shows "Video coming soon".
 // --------------------------------------------------------------------------
 function videoBlock(lesson) {
   const v = lesson.video;
   if (!v) return '';
   const credit = v.credit ? `<p class="video-credit">${esc(v.credit)}</p>` : '';
+  if (v.file) {
+    const poster = v.poster ? ` poster="${esc(v.poster)}"` : '';
+    const track = v.captions ? `<track kind="captions" src="${esc(v.captions)}" srclang="en" label="English" default>` : '';
+    return `<figure class="lesson-video"><div class="video-frame">
+        <video controls playsinline preload="none"${poster} aria-label="${esc(lesson.title)} (video${v.length ? `, ${esc(v.length)}` : ''})">
+          <source src="${esc(v.file)}" type="video/mp4">${track}
+          <p>Your browser can’t play this video. <a href="${esc(v.file)}">Download it</a> instead.</p>
+        </video>
+      </div>${credit}</figure>`;
+  }
   if (!YT_ID.test(v.youtube || '')) {
     return `<figure class="lesson-video is-pending"><div class="video-frame"><p>Video coming soon</p></div>${credit}</figure>`;
   }
@@ -184,6 +202,8 @@ function playVideo(lesson) {
 }
 
 async function complete(lesson, next) {
+  if (hasSketchFeedback() && !(await confirmLeave(true))) return;
+  clearSketchCheck();
   const btn = document.getElementById('complete-btn');
   btn.disabled = true; btn.textContent = 'Saving…';
   try {
@@ -203,4 +223,57 @@ async function complete(lesson, next) {
     toast(err.message, 'error');
     btn.disabled = false; btn.textContent = 'Try again';
   }
+}
+
+// --------------------------------------------------------------------------
+// Leaving a lesson deletes the learner's sketch and its feedback, which are
+// never saved. Warn first: our own dialog for links and "Mark complete" on
+// this site; the browser's standard "Leave site?" prompt for closing the tab,
+// reloading or going to another site (browsers don't allow custom text there).
+// --------------------------------------------------------------------------
+function guardSketchFeedback() {
+  document.addEventListener('click', async (e) => {
+    if (!hasSketchFeedback() || e.defaultPrevented || e.button !== 0) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // opens a new tab: this one stays
+    const a = e.target.closest('a[href]');
+    if (!a || a.hasAttribute('download') || a.target === '_blank') return;
+    const url = new URL(a.href, location.href);
+    const sameLesson = url.pathname === location.pathname && url.hash === (location.hash || `#${lessons[index].id}`);
+    if (sameLesson) return;
+    e.preventDefault();
+    if (!(await confirmLeave(false))) return;
+    clearSketchCheck();
+    location.href = url.href;
+  }, true);
+
+  window.addEventListener('beforeunload', (e) => {
+    if (hasSketchFeedback()) { e.preventDefault(); e.returnValue = ''; }
+  });
+}
+
+function confirmLeave(completing) {
+  let dialog = document.getElementById('leave-dialog');
+  if (!dialog) {
+    dialog = document.createElement('dialog');
+    dialog.id = 'leave-dialog';
+    dialog.setAttribute('aria-labelledby', 'leave-title');
+    dialog.innerHTML = `
+      <h2 id="leave-title"></h2>
+      <p>Your sketch and its feedback will be deleted when you leave this lesson. We don’t save sketches or feedback, so they can’t be recovered.</p>
+      <div class="row-actions">
+        <button class="btn btn-ghost" type="button" value="stay">Stay on this lesson</button>
+        <button class="btn" type="button" value="leave" id="leave-go"></button>
+      </div>`;
+    document.body.append(dialog);
+  }
+  dialog.querySelector('#leave-title').textContent = completing ? 'Mark complete and leave this lesson?' : 'Leave this lesson?';
+  dialog.querySelector('#leave-go').textContent = completing ? 'Mark complete and delete' : 'Leave and delete';
+  return new Promise((resolve) => {
+    const done = (ok) => { dialog.removeEventListener('close', onClose); dialog.close(); resolve(ok); };
+    const onClose = () => resolve(false); // Escape key
+    dialog.addEventListener('close', onClose, { once: true });
+    dialog.querySelectorAll('button').forEach((b) => { b.onclick = () => done(b.value === 'leave'); });
+    dialog.showModal();
+    dialog.querySelector('button[value="stay"]').focus();
+  });
 }
