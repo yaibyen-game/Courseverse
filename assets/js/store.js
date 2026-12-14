@@ -335,19 +335,33 @@ export const updateProfile = (profile) => run(async () => {
   return user;
 });
 
-export const loadProgress = (userId) => run(async () => {
-  const progress = await backend.getProgress(userId);
-  return progress;
+// Progress for whoever is using the site: the logged-in user's saved rows,
+// or, for a guest, a map in sessionStorage that clears when the browser closes.
+// Shape: { courseId: [lessonId, …] }
+const guestProgress = () => read(sessionStorage, GUEST_PROGRESS, {});
+
+export const getProgress = () => run(async () => {
+  if (currentUser) return backend.getProgress(currentUser.id);
+  return isGuest() ? guestProgress() : {};
 });
 
-export const completeLesson = (userId, courseId, lessonId) => run(async () => {
-  await backend.completeLesson(userId, courseId, lessonId);
+export const completeLesson = (courseId, lessonId) => run(async () => {
+  if (currentUser) return backend.completeLesson(currentUser.id, courseId, lessonId);
+  if (!isGuest()) throw new Error('Log in or continue as a guest to save progress.');
+  const all = guestProgress();
+  all[courseId] = [...new Set([...(all[courseId] || []), lessonId])];
+  write(sessionStorage, GUEST_PROGRESS, all);
 });
 
-export const resetProgress = (userId, courseId) => run(async () => {
-  await backend.resetProgress(userId, courseId);
+/** Clears one course, or every course when courseId is left out. */
+export const resetProgress = (courseId) => run(async () => {
+  if (currentUser) return backend.resetProgress(currentUser.id, courseId);
+  if (!isGuest()) return;
+  const all = guestProgress();
+  if (courseId) delete all[courseId]; else for (const k of Object.keys(all)) delete all[k];
+  write(sessionStorage, GUEST_PROGRESS, all);
 });
 
 export const deleteAccount = () => run(async () => {
-  await backend.deleteAccount();
+  await backend.deleteAccount(currentUser?.id);
 });

@@ -11,6 +11,9 @@ import { getCourse, courseStats } from './courses-data.js';
 
 const CHECK = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+const PLAY = '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M10 7.5v13l11-6.5z" fill="currentColor"/></svg>';
+const YT_ID = /^[A-Za-z0-9_-]{11}$/; // YouTube video ids are 11 of these characters
+
 const main = document.getElementById('main');
 const course = getCourse(main.dataset.course);
 
@@ -127,6 +130,7 @@ function renderLesson(moveFocus) {
   article.innerHTML = `
     <span class="lesson-count">Lesson ${index + 1} of ${lessons.length}</span>
     <h2 id="lesson-title" tabindex="-1">${esc(lesson.title)}</h2>
+    ${videoBlock(lesson)}
     <div class="lesson-content">${lesson.content}</div>
     <div class="lesson-controls">
       ${prev ? `<a class="btn btn-ghost" href="#${prev.id}">Previous</a>` : '<span></span>'}
@@ -137,12 +141,46 @@ function renderLesson(moveFocus) {
     </div>`;
 
   document.getElementById('complete-btn')?.addEventListener('click', () => complete(lesson, next));
+  document.getElementById('video-play')?.addEventListener('click', () => playVideo(lesson));
   renderList();
   renderProgress();
   if (moveFocus) {
     document.getElementById('lesson-title').focus({ preventScroll: true });
     article.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   }
+}
+
+// --------------------------------------------------------------------------
+// Lesson videos (unlisted YouTube)
+// A lesson may have: video: { youtube: 'VIDEO_ID', length: '5:22', credit: 'Video by …' }
+// Nothing loads from YouTube until the learner presses play, so opening a
+// lesson sets no third-party cookies. An empty id shows "Video coming soon".
+// --------------------------------------------------------------------------
+function videoBlock(lesson) {
+  const v = lesson.video;
+  if (!v) return '';
+  const credit = v.credit ? `<p class="video-credit">${esc(v.credit)}</p>` : '';
+  if (!YT_ID.test(v.youtube || '')) {
+    return `<figure class="lesson-video is-pending"><div class="video-frame"><p>Video coming soon</p></div>${credit}</figure>`;
+  }
+  const length = v.length ? `<span class="video-length">${esc(v.length)}</span>` : '';
+  return `<figure class="lesson-video"><div class="video-frame" id="video-frame">
+      <button class="video-play" type="button" id="video-play">
+        <span class="video-play-icon">${PLAY}</span>
+        <span>Play video${length ? ` · ${length}` : ''}</span>
+        <span class="sr-only">: ${esc(lesson.title)}</span>
+      </button>
+      <p class="video-note">Plays from YouTube</p>
+    </div>${credit}</figure>`;
+}
+
+function playVideo(lesson) {
+  const frame = document.getElementById('video-frame');
+  const id = lesson.video.youtube;
+  frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1"
+    title="${esc(lesson.title)} (video)" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen
+    referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  frame.querySelector('iframe').focus();
 }
 
 async function complete(lesson, next) {

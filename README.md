@@ -74,6 +74,16 @@ Open `assets/js/courses-data.js` and add an object to a course's `lessons` array
 { id: 'vanishing-points-2', title: 'Placing vanishing points', content: `<p>...</p>` }
 ```
 
+To add a video, upload it to YouTube as **Unlisted** and add a `video` field with the 11-character id from the link (`youtu.be/ID` or `watch?v=ID`):
+
+```js
+{ id: 'hatching', title: 'Hatching', video: { youtube: 'AbCdEfGhIjK', length: '0:52' }, content: `<p>...</p>` }
+```
+
+- `length` and `credit` (for example `'Video by Davies Media Design'`) are optional.
+- Leave `youtube` empty (`''`) to show a "Video coming soon" box.
+- Nothing loads from YouTube until the learner presses play.
+
 - `id` must be unique and should never change once people have progress, because progress is saved by id.
 - Progress % is always completed lessons divided by current lessons. Adding or removing lessons keeps every user's numbers correct.
 - A course with an empty `lessons` array shows as "Coming soon".

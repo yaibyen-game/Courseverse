@@ -13,3 +13,7 @@ desktop.ini
 .env.*
 node_modules/
 .claude/settings.local.json
+.claude/launch.json
+
+# Raw lesson source files from the client (zips, large videos). Too big for GitHub Pages.
+lessons/
