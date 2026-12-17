@@ -9,6 +9,12 @@ import { initPage, esc, toast, flash, go } from './app.js';
 import * as store from './store.js';
 import { getCourse, courseStats } from './courses-data.js';
 import { sketchCheckBlock, mountSketchCheck, hasSketchFeedback, clearSketchCheck } from './sketch-check.js';
+import { helperBlock, mountHelper, hasHelperChat, clearHelper } from './lesson-helper.js';
+
+// The learner's sketch feedback and helper conversation exist only on this page
+// for the current lesson. They are never saved.
+const hasLessonWork = () => hasSketchFeedback() || hasHelperChat();
+const clearLessonWork = () => { clearSketchCheck(); clearHelper(); };
 
 const CHECK = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -37,7 +43,7 @@ if (lessons.length) {
   renderLesson(false);
   window.addEventListener('hashchange', () => { index = indexFromHash(); renderLesson(true); });
 }
-guardSketchFeedback();
+guardLessonWork();
 
 function stats() { return courseStats(course, progress); }
 
@@ -117,7 +123,7 @@ function renderList() {
 }
 
 function renderLesson(moveFocus) {
-  clearSketchCheck(); // sketch feedback never follows the learner to another lesson
+  clearLessonWork(); // sketch feedback and helper chat never follow the learner to another lesson
   const lesson = lessons[index];
   const isDone = stats().done.includes(lesson.id);
   const isLast = index === lessons.length - 1;
@@ -136,6 +142,7 @@ function renderLesson(moveFocus) {
     ${videoBlock(lesson)}
     <div class="lesson-content">${lesson.content}</div>
     ${sketchCheckBlock(lesson)}
+    ${helperBlock()}
     <div class="lesson-controls">
       ${prev ? `<a class="btn btn-ghost" href="#${prev.id}">Previous</a>` : '<span></span>'}
       <div class="right">
@@ -147,6 +154,7 @@ function renderLesson(moveFocus) {
   document.getElementById('complete-btn')?.addEventListener('click', () => complete(lesson, next));
   document.getElementById('video-play')?.addEventListener('click', () => playVideo(lesson));
   mountSketchCheck(lesson);
+  mountHelper(course, lesson);
   renderList();
   renderProgress();
   if (moveFocus) {
@@ -202,8 +210,8 @@ function playVideo(lesson) {
 }
 
 async function complete(lesson, next) {
-  if (hasSketchFeedback() && !(await confirmLeave(true))) return;
-  clearSketchCheck();
+  if (hasLessonWork() && !(await confirmLeave(true))) return;
+  clearLessonWork();
   const btn = document.getElementById('complete-btn');
   btn.disabled = true; btn.textContent = 'Saving…';
   try {
@@ -226,14 +234,14 @@ async function complete(lesson, next) {
 }
 
 // --------------------------------------------------------------------------
-// Leaving a lesson deletes the learner's sketch and its feedback, which are
-// never saved. Warn first: our own dialog for links and "Mark complete" on
+// Leaving a lesson deletes the learner's sketch feedback and helper
+// conversation, which are never saved. Warn first: our own dialog for links and "Mark complete" on
 // this site; the browser's standard "Leave site?" prompt for closing the tab,
 // reloading or going to another site (browsers don't allow custom text there).
 // --------------------------------------------------------------------------
-function guardSketchFeedback() {
+function guardLessonWork() {
   document.addEventListener('click', async (e) => {
-    if (!hasSketchFeedback() || e.defaultPrevented || e.button !== 0) return;
+    if (!hasLessonWork() || e.defaultPrevented || e.button !== 0) return;
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // opens a new tab: this one stays
     const a = e.target.closest('a[href]');
     if (!a || a.hasAttribute('download') || a.target === '_blank') return;
@@ -242,12 +250,12 @@ function guardSketchFeedback() {
     if (sameLesson) return;
     e.preventDefault();
     if (!(await confirmLeave(false))) return;
-    clearSketchCheck();
+    clearLessonWork();
     location.href = url.href;
   }, true);
 
   window.addEventListener('beforeunload', (e) => {
-    if (hasSketchFeedback()) { e.preventDefault(); e.returnValue = ''; }
+    if (hasLessonWork()) { e.preventDefault(); e.returnValue = ''; }
   });
 }
 
@@ -259,7 +267,7 @@ function confirmLeave(completing) {
     dialog.setAttribute('aria-labelledby', 'leave-title');
     dialog.innerHTML = `
       <h2 id="leave-title"></h2>
-      <p>Your sketch and its feedback will be deleted when you leave this lesson. We don’t save sketches or feedback, so they can’t be recovered.</p>
+      <p>Your conversation with the lesson helper and any sketch feedback will be deleted when you leave this lesson. We don’t save them, so they can’t be recovered.</p>
       <div class="row-actions">
         <button class="btn btn-ghost" type="button" value="stay">Stay on this lesson</button>
         <button class="btn" type="button" value="leave" id="leave-go"></button>

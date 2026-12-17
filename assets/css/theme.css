@@ -792,3 +792,32 @@ dialog .row-actions { justify-content: flex-end; margin-top: 1.2rem; }
 .sc-scale li.is-used span:first-child { opacity: 1; }
 #sc-ai .progress-track { max-width: 22rem; }
 .sketch-check .text-btn { margin-top: 0.8rem; }
+
+/* Lesson helper: answers from the module's own lessons (assets/js/lesson-helper.js) */
+.lesson-helper {
+  margin: 1.2rem 0 0.5rem; padding: 1.25rem 1.4rem;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-m);
+}
+.lesson-helper h3 { margin-top: 0; }
+.lh-log { display: grid; gap: 1rem; margin: 0.8rem 0; }
+.lh-log:empty { display: none; }
+.lh-q {
+  justify-self: end; max-width: 85%; margin: 0 0 0.5rem auto; padding: 0.55rem 0.85rem;
+  background: var(--blue); color: var(--on-blue); border-radius: var(--radius-m) var(--radius-m) 4px var(--radius-m);
+  width: fit-content; overflow-wrap: anywhere;
+}
+.lh-a { max-width: 92%; }
+.lh-a blockquote {
+  margin: 0 0 0.6rem; padding: 0.7rem 0.9rem; background: var(--surface);
+  border: 1px solid var(--line); border-left: 3px solid var(--blue); border-radius: var(--radius-s);
+}
+.lh-a blockquote p { margin: 0; }
+.lh-a blockquote footer { margin-top: 0.35rem; font-size: 0.88rem; color: var(--text-3); }
+.lh-a > p { margin: 0 0 0.3rem; }
+.lh-pending { color: var(--text-3); font-style: italic; }
+.lh-form { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.lh-form input {
+  flex: 1 1 14rem; min-width: 0; padding: 0.7rem 0.85rem; font: inherit; color: var(--text);
+  background: var(--surface); border: 1.5px solid var(--line-strong); border-radius: var(--radius-s);
+}
+.lh-form input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }

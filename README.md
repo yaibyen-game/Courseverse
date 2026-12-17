@@ -103,6 +103,12 @@ video: { youtube: 'AbCdEfGhIjK', length: '8:09', credit: 'Video by Davies Media 
 - Leave `youtube` empty (`''`) to show a "Video coming soon" box.
 - Nothing loads from YouTube until the learner presses play.
 
+### Lesson helper
+
+Every lesson has an **Ask the lesson helper** box (`assets/js/lesson-helper.js`). A small AI language model (all-MiniLM-L6-v2, about 23 MB, downloaded once from Hugging Face) runs in the learner's browser, matches the question to the closest paragraphs in the current module, and shows those paragraphs with a link to their lesson. It never writes its own text, so it can't invent facts. Questions that don't match the module get "Sorry, this may not be related to the lesson at hand." Nothing is sent or saved, and the conversation is deleted when the learner leaves the lesson.
+
+The helper reads the lesson text directly, so new or edited lessons are covered automatically. Tuning values (how close a match must be) are at the top of the file.
+
 ### Sketch check (prototype)
 
 Add `sketchCheck: 'tone'` to a lesson to let learners check a photo or scan of their shading. Everything runs in the learner's browser (`assets/js/sketch-check.js`) and nothing is uploaded or saved:
